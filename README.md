@@ -60,7 +60,7 @@ has none.
 [Speed](#speed) · [Without writing Go](#without-writing-go) · [In a Go program](#in-a-go-program) ·
 [Search in reverse](#search-in-reverse) ·
 [Moving from the legacy Go library](#moving-from-the-legacy-go-library) ·
-[When not to use it](#when-not-to-use-it) · [Documentation](#documentation)
+[In other programs](#in-other-programs) · [When not to use it](#when-not-to-use-it) · [Documentation](#documentation)
 
 ## Why Goardex
 
@@ -257,6 +257,17 @@ Three things work differently:
 - **The order of results changes a little**, so look at some real searches before you switch.
 - **Text comes from you when you show an extract.** The index keeps words, and not the text, unless
   you put it in a `Stored` field.
+
+## In other programs
+
+We put Goardex into three programs that can search with the legacy Go library. These are our own
+unofficial forks, which the projects have not reviewed, so each is a change to read or try:
+
+- [Opengist](https://github.com/jpg/opengist/tree/goardex), to search the code of its gists
+- [Gitea](https://github.com/jpg/gitea/tree/goardex), as one more way to search its issues
+- [OpenList](https://github.com/jpg/OpenList/tree/goardex), to search its file names
+
+[What got faster, and what got slower](https://goaring.com/forks/#goardex)
 
 ## When not to use it
 

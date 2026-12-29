@@ -2,7 +2,7 @@
 
 What each library is asked, test by test. Corrections are welcome.
 
-| | Goardex | Legacy | Tantivy | Lucene |
+| | Goardex | Bleve | Tantivy | Lucene |
 |---|---|---|---|---|
 | Index | `Builder` | `bleve.NewBuilder` | `writer_with_num_threads(1, …)`, then `merge` if there is more than one segment | `IndexWriter`, then `forceMerge(1)` |
 | Text field | `Text`, whitespace | whitespace, no term vectors or doc values | `WithFreqs`, whitespace | `DOCS_AND_FREQS`, `WhitespaceAnalyzer` |

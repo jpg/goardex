@@ -59,7 +59,7 @@ has none.
 **On this page:** [Why Goardex](#why-goardex) · [What it can do](#what-it-can-do) ·
 [Speed](#speed) · [Without writing Go](#without-writing-go) · [In a Go program](#in-a-go-program) ·
 [Search in reverse](#search-in-reverse) ·
-[Moving from the legacy Go library](#moving-from-the-legacy-go-library) ·
+[Moving from Bleve](#moving-from-bleve) ·
 [In other programs](#in-other-programs) · [When not to use it](#when-not-to-use-it) · [Documentation](#documentation)
 
 ## Why Goardex
@@ -122,7 +122,7 @@ It is not ahead everywhere:
   searched when that was last measured. Tantivy also opens an index faster, and builds one in less
   memory.
 
-The legacy Go library, [Bleve](https://github.com/blevesearch/bleve), was in an earlier round of the
+[Bleve](https://github.com/blevesearch/bleve), was in an earlier round of the
 same tests, before version 1.0. The typical search with Goardex was at least 6 times as fast in each
 of them.
 
@@ -223,7 +223,7 @@ goarbell match wishes.goarbell new.json
 [What it is for](https://goaring.com/goarbell/) · [How fast it is](https://goaring.com/goarbell/speed/) ·
 [Reference](https://pkg.go.dev/github.com/jpg/goardex/goarbell)
 
-## Moving from the legacy Go library
+## Moving from Bleve
 
 The files are different, so build the index again from your documents. The calls map like this:
 
@@ -252,7 +252,7 @@ The files are different, so build the index again from your documents. The calls
 
 Three things work differently:
 
-- **Filters don't score.** In the legacy library an exact keyword adds to the score. Here you say so, with
+- **Filters don't score.** In Bleve an exact keyword adds to the score. Here you say so, with
   `brand.In("Rolex").Score(2)`.
 - **The order of results changes a little**, so look at some real searches before you switch.
 - **Text comes from you when you show an extract.** The index keeps words, and not the text, unless
@@ -260,7 +260,7 @@ Three things work differently:
 
 ## In other programs
 
-We put Goardex into three programs that can search with the legacy Go library. These are our own
+We put Goardex into three programs that can search with Bleve. These are our own
 unofficial forks, which the projects have not reviewed, so each is a change to read or try:
 
 - [Opengist](https://github.com/jpg/opengist/tree/goardex), to search the code of its gists
@@ -276,7 +276,7 @@ unofficial forks, which the projects have not reviewed, so each is a change to r
 - **You save one document at a time, many times a second.** Each commit is made safe on disk.
   Commit several changes together, or use a database.
 - **You need** regular expressions, synonyms, shapes on a map, nested documents, or an approximate
-  index for millions of vectors. The legacy library has all of these.
+  index for millions of vectors. Bleve has all of these.
 
 ## Documentation
 

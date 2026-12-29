@@ -6,7 +6,7 @@ J=$W/tools/jdk/bin/java
 [ -x "$J" ] || J=$W/tools/jdk/Contents/Home/bin/java
 rm -rf "$W/index"
 mkdir -p "$W/index" "$W/tmp"
-# Legacy moves its files from here, so it has to be on the index's disk.
+# Bleve moves its files from here, so it has to be on the index's disk.
 export TMPDIR="$W/tmp"
 if [ "$(uname)" = Darwin ]; then T="/usr/bin/time -l"; else T="/usr/bin/time -v"; fi
 one() {
@@ -19,6 +19,6 @@ one() {
 }
 D=$W/data/docs.tsv
 one goardex "$W/bin/goengines" goardex build "$D" "$W/index/goardex"
-one legacy "$W/bin/goengines" legacy build "$D" "$W/index/legacy"
+one bleve "$W/bin/goengines" bleve build "$D" "$W/index/bleve"
 one tantivy "$W/target/release/race" build "$D" "$W/index/tantivy"
 one lucene "$J" -Xmx6g -XX:+UseSerialGC -cp "$W/lib/*:$W/bin/java" Race build "$D" "$W/index/lucene"

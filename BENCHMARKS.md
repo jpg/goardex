@@ -1,8 +1,8 @@
 # Benchmarks
 
 How fast Goardex is, against what, and how it was measured. The figures against Tantivy and Lucene
-are from version 1.0, on 29 December 2026, apart from two that say otherwise. Those against the
-legacy library are from a few days before it.
+are from version 1.0, on 29 December 2026, apart from two that say otherwise. Those against
+Bleve are from a few days before it.
 
 ## Against Tantivy and Lucene
 
@@ -84,14 +84,14 @@ The machine is an AWS m7i.2xlarge with an Intel Xeon 8488C. Versions: Goardex 1.
 with Goaring 1.0.0, Tantivy 0.27.0 and Lucene 10.6.1. Phrases and changes to an index are newer than
 the tests, so neither is compared.
 
-## Against the legacy Go library
+## Against Bleve
 
 [Bleve](https://github.com/blevesearch/bleve) 2.6.3, on the same machine, articles and tests, with
-the 361 searches that were used for tuning. Legacy was not in the race of 29 December, so both
+the 361 searches that were used for tuning. Bleve was not in the race of 29 December, so both
 columns are older: Goardex's are from 24 December, before version 1.0, and it has become faster
 since. The two were not timed in the same round. Median and slowest 5%, in milliseconds:
 
-| | Goardex | Legacy | Slow: Goardex | Legacy |
+| | Goardex | Bleve | Slow: Goardex | Bleve |
 | --- | --: | --: | --: | --: |
 | Best 10, any word | **0.13** | 4.24 | **0.57** | 98.5 |
 | Best 10, any word, with the total | **0.15** | 4.23 | **0.64** | 98.5 |
@@ -108,12 +108,12 @@ since. The two were not timed in the same round. Median and slowest 5%, in milli
 | Build the index, on one core | **71 s** | 483 s | | |
 | Most memory while building | 2.9 GB | **2.2 GB** | | |
 
-Legacy has no call that gives matches as a set, so for the two lists it returns every match as a
+Bleve has no call that gives matches as a set, so for the two lists it returns every match as a
 result. Newer ranks higher and List every match had one round without a warm-up there, because they
 take so long.
 
-`internal/compare` has smaller tests of what programs did with the legacy library before, on made-up
-documents. They include the cases where legacy is faster: saving documents one at a time, and two
+`internal/compare` has smaller tests of what programs did with Bleve before, on made-up
+documents. They include the cases where Bleve is faster: saving documents one at a time, and two
 typing errors in a word. Any machine can run them:
 
 ```sh

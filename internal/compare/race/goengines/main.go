@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Command goengines races Goardex and the legacy library, which is Bleve.
+// Command goengines races Goardex and Bleve.
 //
-//	goengines goardex|legacy build docs.tsv index
-//	goengines goardex|legacy serve index queries.tsv
+//	goengines goardex|bleve build docs.tsv index
+//	goengines goardex|bleve serve index queries.tsv
 //
 // A server reads the name of a test on each line, and answers every search of
 // it in turn: nanoseconds, total and best documents. "one" before a name
@@ -76,8 +76,8 @@ func main() {
 		switch name {
 		case "goardex":
 			buildGoardex(in, out)
-		case "legacy":
-			buildLegacy(in, out)
+		case "bleve":
+			buildBleve(in, out)
 		}
 		fmt.Printf("built in %.1f s\n", time.Since(start).Seconds())
 		return
@@ -86,7 +86,7 @@ func main() {
 	if name == "goardex" {
 		e = openGoardex(in)
 	} else {
-		e = openLegacy(in)
+		e = openBleve(in)
 	}
 	var searches []search
 	raw, err := os.ReadFile(out)

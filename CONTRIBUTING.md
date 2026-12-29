@@ -35,8 +35,8 @@ Run `gofmt`, `go vet ./...` and `go test ./...` before you send it.
 | `rank`, `highlight`, `syntax`, `live`, `goarbell` | The other packages, each with its own documentation |
 | `analysis` | One package for each analyser. `analysis/internal/snowball/generate.sh` writes the code that takes off the endings of 30 of them. |
 | `cmd` | The two commands, with the search page and the client for Hugo |
-| `internal/compat`, `internal/compare` | Checks and timings against the legacy library, in modules of their own |
-| `internal/compare/race` | The race against Tantivy, Lucene and legacy |
+| `internal/compat`, `internal/compare` | Checks and timings against Bleve, in modules of their own |
+| `internal/compare/race` | The race against Tantivy, Lucene and Bleve |
 
 ## Testing
 
@@ -47,8 +47,8 @@ go test -tags goardex_portable ./...       # without assembly
 GOARCH=386 go test ./...                   # as a program with 32 bits, on x86-64
 go test -list Fuzz ./...                   # the fuzz tests; run one with go test -fuzz
 SNOWBALL_DATA="$PWD/snowball-data" go test -run TestLists ./analysis/internal/snowball # its comment says where from
-(cd internal/compat && go test ./...)      # words, against the legacy analysers
-(cd internal/compare && go test .)         # searches, against the legacy library
+(cd internal/compat && go test ./...)      # words, against Bleve's analysers
+(cd internal/compare && go test .)         # searches, against Bleve
 HUGO=$(which hugo) go test -v -run TestHugo ./cmd/goardex
 ```
 

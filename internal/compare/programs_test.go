@@ -23,8 +23,8 @@ import (
 	"github.com/jpg/goardex/live"
 )
 
-// What this file checks and times came up when goardex took the place of legacy, which
-// is Bleve, in programs that people use. The documents are made up. Legacy is faster in
+// What this file checks and times came up when goardex took the place of Bleve
+// in programs that people use. The documents are made up. Bleve is faster in
 // some of these cases, and they are here so that we see it.
 
 const (
@@ -80,7 +80,7 @@ func notes() ([]note, []string) {
 	return out, words
 }
 
-func openLegacy(t testing.TB, dir string) bleve.Index {
+func openBleve(t testing.TB, dir string) bleve.Index {
 	t.Helper()
 	// It keeps no text and no positions, as goardex does here.
 	words, number := bleve.NewTextFieldMapping(), bleve.NewNumericFieldMapping()
@@ -93,21 +93,21 @@ func openLegacy(t testing.TB, dir string) bleve.Index {
 	doc.AddFieldMappingsAt("repo", number)
 	m := bleve.NewIndexMapping()
 	m.DefaultMapping = doc
-	ix, err := bleve.New(filepath.Join(dir, "legacy"), m)
+	ix, err := bleve.New(filepath.Join(dir, "bleve"), m)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return ix
 }
 
-func (n note) legacy() map[string]any {
+func (n note) bleve() map[string]any {
 	return map[string]any{"title": n.title, "text": n.text, "repo": float64(n.repo)}
 }
 
 // both has the same notes in each library, in a folder.
 type both struct {
 	goardex *live.Writer
-	legacy  bleve.Index
+	bleve   bleve.Index
 	notes   []note
 	words   []string
 	dir     string
@@ -130,12 +130,12 @@ func addAll(t testing.TB, dir string, text goardex.TextField, notes []note) *liv
 	return w
 }
 
-func addAllLegacy(t testing.TB, dir string, notes []note) bleve.Index {
+func addAllBleve(t testing.TB, dir string, notes []note) bleve.Index {
 	t.Helper()
-	ix := openLegacy(t, dir)
+	ix := openBleve(t, dir)
 	batch := ix.NewBatch()
 	for i, n := range notes {
-		if err := batch.Index(strconv.Itoa(i), n.legacy()); err != nil {
+		if err := batch.Index(strconv.Itoa(i), n.bleve()); err != nil {
 			t.Fatal(err)
 		}
 		if batch.Size() == 1000 || i == len(notes)-1 {
@@ -152,12 +152,12 @@ func newBoth(t testing.TB, field goardex.TextField) *both {
 	b := &both{dir: t.TempDir()}
 	b.notes, b.words = notes()
 	b.goardex = addAll(t, filepath.Join(b.dir, "goardex"), field, b.notes)
-	b.legacy = addAllLegacy(t, b.dir, b.notes)
+	b.bleve = addAllBleve(t, b.dir, b.notes)
 	t.Cleanup(func() {
 		if err := b.goardex.Close(); err != nil {
 			t.Error(err)
 		}
-		if err := b.legacy.Close(); err != nil {
+		if err := b.bleve.Close(); err != nil {
 			t.Error(err)
 		}
 	})
@@ -178,15 +178,15 @@ func (b *both) find(t testing.TB, r goardex.Request) int {
 	return res.Total
 }
 
-func (b *both) findLegacy(t testing.TB, q query.Query) int {
-	res, err := b.legacy.Search(bleve.NewSearchRequestOptions(q, limit, 0, false))
+func (b *both) findBleve(t testing.TB, q query.Query) int {
+	res, err := b.bleve.Search(bleve.NewSearchRequestOptions(q, limit, 0, false))
 	if err != nil {
 		t.Fatal(err)
 	}
 	return int(res.Total)
 }
 
-func matchLegacy(words string, mistakes int) query.Query {
+func matchBleve(words string, mistakes int) query.Query {
 	q := bleve.NewMatchQuery(words)
 	q.SetField("text")
 	q.SetFuzziness(mistakes)
@@ -194,7 +194,7 @@ func matchLegacy(words string, mistakes int) query.Query {
 	return q
 }
 
-func inLegacy(numbers []int64) query.Query {
+func inBleve(numbers []int64) query.Query {
 	var each []query.Query
 	for _, n := range numbers {
 		v, yes := float64(n), true
@@ -209,7 +209,7 @@ func inLegacy(numbers []int64) query.Query {
 type kind struct {
 	name    string
 	goardex []goardex.Request
-	legacy  []query.Query
+	bleve   []query.Query
 }
 
 func (b *both) kinds() []kind {
@@ -236,7 +236,7 @@ func (b *both) kinds() []kind {
 		k := kind{name: name}
 		for range 20 {
 			g, l := f()
-			k.goardex, k.legacy = append(k.goardex, g), append(k.legacy, l)
+			k.goardex, k.bleve = append(k.goardex, g), append(k.bleve, l)
 		}
 		return k
 	}
@@ -244,32 +244,32 @@ func (b *both) kinds() []kind {
 		return func() (goardex.Request, query.Query) {
 			w, in := word(), numbers(n)
 			return goardex.Request{Query: text.MatchAll(w), Filter: repo.In(in...)},
-				bleve.NewConjunctionQuery(matchLegacy(w, 0), inLegacy(in))
+				bleve.NewConjunctionQuery(matchBleve(w, 0), inBleve(in))
 		}
 	}
 	return []kind{
 		of("one word", func() (goardex.Request, query.Query) {
 			w := word()
-			return goardex.Request{Query: text.MatchAll(w)}, matchLegacy(w, 0)
+			return goardex.Request{Query: text.MatchAll(w)}, matchBleve(w, 0)
 		}),
 		of("three words", func() (goardex.Request, query.Query) {
 			w := b.words[r.IntN(100)] + " " + b.words[r.IntN(100)] + " " + b.words[r.IntN(100)]
-			return goardex.Request{Query: text.MatchAll(w)}, matchLegacy(w, 0)
+			return goardex.Request{Query: text.MatchAll(w)}, matchBleve(w, 0)
 		}),
 		of("2,000 words", func() (goardex.Request, query.Query) { // a long text that was pasted
 			w := b.notes[77].text
-			return goardex.Request{Query: text.MatchAll(w)}, matchLegacy(w, 0)
+			return goardex.Request{Query: text.MatchAll(w)}, matchBleve(w, 0)
 		}),
 		of("in 1 number", inRepos(1)),
 		of("in 400 numbers", inRepos(400)),
 		of("1 mistake", func() (goardex.Request, query.Query) {
 			w := mistaken(long())
-			return goardex.Request{Query: text.MatchAll(w).Fuzzy(1)}, matchLegacy(w, 1)
+			return goardex.Request{Query: text.MatchAll(w).Fuzzy(1)}, matchBleve(w, 1)
 		}),
 		of("2 mistakes", func() (goardex.Request, query.Query) {
 			w := mistaken(long())
 			w = "x" + w[1:]
-			return goardex.Request{Query: text.MatchAll(w).Fuzzy(2)}, matchLegacy(w, 2)
+			return goardex.Request{Query: text.MatchAll(w).Fuzzy(2)}, matchBleve(w, 2)
 		}),
 		of("inside words", func() (goardex.Request, query.Query) {
 			w := long()[2:7]
@@ -288,9 +288,9 @@ func TestSameFound(t *testing.T) {
 			for _, k := range b.kinds() {
 				found := 0
 				for i := range k.goardex {
-					got, want := b.find(t, k.goardex[i]), b.findLegacy(t, k.legacy[i])
+					got, want := b.find(t, k.goardex[i]), b.findBleve(t, k.bleve[i])
 					if got != want {
-						t.Errorf("%s, search %d: %d documents, legacy %d", k.name, i, got, want)
+						t.Errorf("%s, search %d: %d documents, Bleve %d", k.name, i, got, want)
 					}
 					found += got
 				}
@@ -307,10 +307,10 @@ func BenchmarkInProgramsSearch(b *testing.B) {
 	parts := addAll(b, b.TempDir(), parted, c.notes)
 	defer parts.Close()
 	for _, k := range c.kinds() {
-		b.Run(k.name+"/legacy", func(b *testing.B) {
+		b.Run(k.name+"/bleve", func(b *testing.B) {
 			b.ReportAllocs()
 			for i := 0; b.Loop(); i++ {
-				c.findLegacy(b, k.legacy[i%len(k.legacy)])
+				c.findBleve(b, k.bleve[i%len(k.bleve)])
 			}
 		})
 		b.Run(k.name+"/goardex", func(b *testing.B) {
@@ -333,7 +333,7 @@ func BenchmarkInProgramsSearch(b *testing.B) {
 }
 
 // saver changes one document of many, as a program does when somebody edits something.
-func (b *both) saver(t testing.TB) (goardex, legacy func()) {
+func (b *both) saver(t testing.TB) (goardex, bleve func()) {
 	r := rand.New(rand.NewPCG(3, 1))
 	next := func() (string, note) {
 		return strconv.Itoa(r.IntN(len(b.notes))), b.notes[r.IntN(len(b.notes))]
@@ -348,7 +348,7 @@ func (b *both) saver(t testing.TB) (goardex, legacy func()) {
 			}
 		}, func() {
 			id, n := next()
-			if err := b.legacy.Index(id, n.legacy()); err != nil {
+			if err := b.bleve.Index(id, n.bleve()); err != nil {
 				t.Error(err)
 			}
 		}
@@ -356,14 +356,14 @@ func (b *both) saver(t testing.TB) (goardex, legacy func()) {
 
 func BenchmarkInProgramsSave(b *testing.B) {
 	c := newBoth(b, text)
-	save, saveLegacy := c.saver(b)
+	save, saveBleve := c.saver(b)
 	one, words := c.kinds()[0], c.kinds()[1]
 	for _, s := range []struct {
 		name   string
 		save   func()
 		search func(i int)
 	}{
-		{"legacy", saveLegacy, func(i int) { c.findLegacy(b, one.legacy[i%20]); c.findLegacy(b, words.legacy[i%20]) }},
+		{"bleve", saveBleve, func(i int) { c.findBleve(b, one.bleve[i%20]); c.findBleve(b, words.bleve[i%20]) }},
 		{"goardex", save, func(i int) { c.find(b, one.goardex[i%20]); c.find(b, words.goardex[i%20]) }},
 	} {
 		b.Run("one document/"+s.name, func(b *testing.B) {
@@ -429,16 +429,16 @@ func BenchmarkInProgramsBuild(b *testing.B) {
 		if n == 300 {
 			name = "300 one at a time"
 		}
-		b.Run(name+"/legacy", func(b *testing.B) {
+		b.Run(name+"/bleve", func(b *testing.B) {
 			for b.Loop() {
 				dir := b.TempDir()
 				var ix bleve.Index
 				if n == documents {
-					ix = addAllLegacy(b, dir, all)
+					ix = addAllBleve(b, dir, all)
 				} else {
-					ix = openLegacy(b, dir)
+					ix = openBleve(b, dir)
 					for i, d := range all[:n] {
-						if err := ix.Index(strconv.Itoa(i), d.legacy()); err != nil {
+						if err := ix.Index(strconv.Itoa(i), d.bleve()); err != nil {
 							b.Fatal(err)
 						}
 					}
@@ -493,12 +493,12 @@ func held() float64 {
 func BenchmarkInProgramsOpen(b *testing.B) {
 	c := newBoth(b, text)
 	one := c.kinds()[0]
-	if err := c.legacy.Close(); err != nil {
+	if err := c.bleve.Close(); err != nil {
 		b.Fatal(err)
 	}
 	defer func() { // for the cleanup
 		var err error
-		if c.legacy, err = bleve.Open(filepath.Join(c.dir, "legacy")); err != nil {
+		if c.bleve, err = bleve.Open(filepath.Join(c.dir, "bleve")); err != nil {
 			b.Fatal(err)
 		}
 	}()
@@ -514,12 +514,12 @@ func BenchmarkInProgramsOpen(b *testing.B) {
 		name string
 		open func() (closeIt func() error)
 	}{
-		{"legacy", func() func() error {
-			ix, err := bleve.Open(filepath.Join(c.dir, "legacy"))
+		{"bleve", func() func() error {
+			ix, err := bleve.Open(filepath.Join(c.dir, "bleve"))
 			if err != nil {
 				b.Fatal(err)
 			}
-			if _, err := ix.Search(bleve.NewSearchRequestOptions(one.legacy[0], limit, 0, false)); err != nil {
+			if _, err := ix.Search(bleve.NewSearchRequestOptions(one.bleve[0], limit, 0, false)); err != nil {
 				b.Fatal(err)
 			}
 			return ix.Close

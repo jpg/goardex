@@ -11,7 +11,7 @@ The public Search Benchmark, the Game covers plain word search, and is run separ
 | Library | Version | Language |
 |---|---|---|
 | Goardex | the commit under test | Go |
-| Legacy, which is Bleve | 2.6.3 | Go |
+| Bleve | 2.6.3 | Go |
 | Tantivy | 0.27.0 | Rust |
 | Lucene | 10.6.1 | Java |
 
@@ -69,7 +69,7 @@ in the system's cache.
 - The totals must agree for every search, or there are no results for that test.
 - Best-10 lists are compared between Goardex, Tantivy and Lucene. Tantivy and Lucene round
   a document's length to one byte, and Goardex does not, so lists may differ a little. The
-  report gives how many of the 10 agree. Legacy's BM25 is known to differ from Lucene's
+  report gives how many of the 10 agree. Bleve's BM25 is known to differ from Lucene's
   (blevesearch/bleve#2415), so its lists are not checked.
 
 ## Timing
@@ -88,10 +88,10 @@ in the system's cache.
 ## Log
 
 - 2026-12-23: first version.
-- 2026-12-23: Legacy answers decay and matches in one round without a warm-up. On the Simple
+- 2026-12-23: Bleve answers decay and matches in one round without a warm-up. On the Simple
   English articles alone, its median for decay was over 60 times the slowest other's, and seven
   rounds of matches did not finish in several minutes.
 - 2026-12-23: added the test filtered. No timing of it was seen before that.
 - 2026-12-24: Goardex reads its file mapped, as the others do.
-- 2026-12-29: raced again with Goardex 1.0.0, without Legacy. The new searches are no longer
+- 2026-12-29: raced again with Goardex 1.0.0, without Bleve. The new searches are no longer
   described as drawn after the code was written, because the code has changed since.

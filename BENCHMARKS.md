@@ -124,4 +124,4 @@ cd internal/compare && go test -run '^$' -bench .
 
 [Its spec](goarbell/SPEC.md#performance) has the times, and
 [the site](https://goaring.com/goarbell/speed/) shows them.
-`go test -run '^$' -bench . ./goarbell` repeats them, except those for words, phrases and places.
+`go test -run '^$' -bench . -cpu 1 ./goarbell` repeats them.

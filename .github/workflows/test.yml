@@ -1,0 +1,234 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: arm64, runner: ubuntu-24.04-arm }
+          - { name: x86-64, runner: ubuntu-24.04 }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      COVERAGE: ${{ github.workspace }}/coverage
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: mkdir "$COVERAGE"
+      - run: go test -coverpkg=./... -coverprofile="$COVERAGE/full.cov" ./...
+      - name: Check that this processor's vector instructions are used
+        run: |
+          go test -run TestDot -v . | grep 'vector instructions: true'
+      - run: go test -tags goardex_portable -coverpkg=./... -coverprofile="$COVERAGE/portable.cov" ./... # without vector instructions
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.name }}
+          path: ${{ env.COVERAGE }}
+
+  # Every statement must run on one of the machines.
+  coverage:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-*
+          path: ${{ runner.temp }}
+      - run: '"$GITHUB_WORKSPACE/.github/coverage.sh" coverage-*/*.cov'
+        working-directory: ${{ runner.temp }}
+
+  # The same tests again, looking for data races. That takes longer than the rest
+  # together, so it has a machine of its own.
+  race:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: arm64, runner: ubuntu-24.04-arm }
+          - { name: x86-64, runner: ubuntu-24.04 }
+    name: race, ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: go test -race ./...
+
+  # The oldest Go that go.mod allows. A newer one can assemble what it cannot.
+  oldest:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: arm64, runner: ubuntu-24.04-arm }
+          - { name: x86-64, runner: ubuntu-24.04 }
+    name: oldest Go, ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: 1.25.x
+          cache-dependency-path: "**/go.sum"
+      - run: go vet ./... && go test ./...
+
+  # A processor with 32 bits, and one that puts the first byte of a number last. The second
+  # is an emulated one, and slow, so it runs only what reads and writes files, with fewer
+  # random cases.
+  others:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 32 bits, arch: 386, packages: ./... }
+          - { name: s390x, arch: s390x, packages: -short . ./live ./goarbell ./analysis/... }
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      # With this, Linux runs a program for s390x like any other.
+      - if: matrix.arch == 's390x'
+        run: sudo apt-get update && sudo apt-get install -y qemu-user-static
+      - run: GOARCH=${{ matrix.arch }} go test ${{ matrix.packages }}
+
+  # Windows has its own locks, and keeps a file that somebody reads.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: go test ./...
+
+  # Looks briefly for damaged files that goardex or goarbell does not refuse as it should.
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      # Whole files are slow to make smaller, and by default Go spends the minute on that.
+      - run: go test -run '^$' -fuzz FuzzDamaged -fuzztime 60s -fuzzminimizetime 100x .
+      - run: go test -run '^$' -fuzz FuzzDamaged -fuzztime 60s -fuzzminimizetime 100x ./goarbell
+      - run: go test -run '^$' -fuzz FuzzParse -fuzztime 20s ./syntax
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: test -z "$(git ls-files '*.go' | xargs gofmt -l)"
+      - run: go vet ./...
+      - name: Compare the analysers with Bleve
+        run: cd internal/compat && go vet . && go test .
+      - run: GOARCH=s390x go vet ./... && GOARCH=386 go vet ./... && GOOS=windows go vet ./...
+      - run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+
+  # Goardex and legacy in the cases that came up when programs changed over. The timings are
+  # to read in the log, not a check. GitHub's disks and processors differ from run to run.
+  programs:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: arm64, runner: ubuntu-24.04-arm }
+          - { name: x86-64, runner: ubuntu-24.04 }
+    name: like programs, ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: go vet . && go test .
+        working-directory: internal/compare
+      - run: go test -run '^$' -bench InPrograms -benchtime 200ms .
+        working-directory: internal/compare
+
+  # The search page of the goardex command, in the engines of Chrome, Firefox and Safari.
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT: ${{ github.workspace }}/browsers/node_modules/playwright
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: npm install --prefix browsers playwright@1.65.1 && browsers/node_modules/.bin/playwright install --with-deps
+      - run: go test -v -run TestBrowsers ./cmd/goardex
+
+  # The endings of 30 languages, beside Snowball's own lists of words.
+  languages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: snowballstem/snowball-data
+          ref: 019921c3a41c2b70063ee3feb215a00c8e594597 # from just before Snowball 3.2.1
+          path: snowball-data
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: SNOWBALL_DATA="$PWD/snowball-data" go test -v -run TestLists ./analysis/internal/snowball
+
+  # The stand-in for Hugo's search client, beside the client itself. Raise the version
+  # with each release of Hugo.
+  hugo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.sum"
+      - run: cd "$RUNNER_TEMP" && go install github.com/gohugoio/hugo@v0.173.2
+      - run: HUGO="$(go env GOPATH)/bin/hugo" go test -v -run 'TestHugo$|TestHugoSettings$' ./cmd/goardex

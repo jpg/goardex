@@ -1,0 +1,162 @@
+french 4
+
+"The Watchmaker's 3.5 mm_tool, and \u0130stanbul\u2019s \u6771\u4eac node.js 12,345.67 WW001 100mm"
+0:3 #0 the | the* the theu ther thet thes | the* the theu ther thet thes
+4:16 #1 watchmaker' | wat* wat wateu wation | watchmaker's* watchmaker'
+17:20 #2 3.5 | 3.5* 3.5 | 3.5* 3.5
+21:28 #3 m_tol | m_* mm_ | m_tol* m_tol
+30:33 #4 and | and* and | and* and
+34:47 #5 istanbul' | ist* ist isteu | istanbul's* istanbul'
+48:51 #6 東 | 東* 東 | 東* 東
+51:54 #7 京 | 京* 京 | 京* 京
+55:62 #8 node.j | nod* nod | node.js* node.j
+63:72 #9 12,345.67 | 12* 12 | 12,345.67* 12,345.67
+73:78 #10 ww001 | w0* ww0 | w001* ww001
+79:84 #11 100mm | 100* 100 | 100m* 100mm
+
+"Ref. 116610LN \"Submariner Date\" \u2014 40 mm / 300 m; www.example.com jane@example.com #tag"
+0:3 #0 ref | ref* ref refiqu | ref* ref refiqu
+5:13 #1 116610ln | 116* 116 | 116610ln* 116610ln 116610lnnelle
+15:25 #2 submarin | sub* sub | submariner* submarin
+26:30 #3 date | dat* dat dateu dation | date* date dateu dater datet dates dat
+36:38 #4 40 | 40* 40 | 40* 40
+39:41 #5 mm | m* mm | m* mm
+44:47 #6 300 | 300* 300 | 300* 300
+51:66 #8 w.example.com | w* www | w.example.com* w.example.com
+67:71 #9 jane | jan* jan janel | jane* jane janeu janer janet janes jan
+72:83 #10 example.com | exa* exa exat exation exau | example.com* example.com
+85:88 #11 tag | tag* tag | tag* tag
+
+"O'Neill O\u2019Neill O\u02bcNeill l'\u00e9t\u00e9 l\u2019\u00e9t\u00e9 Dvo\u0159\u00e1k \u010capek \u0160koda Stra\u00dfe \u0153uvre sm\u00f8rrebr\u00f8d \u0142\u00f3d\u017a"
+0:7 #0 o'neil | o'n* o'n o'nel | o'neil* o'neil
+8:17 #1 o'neil | o'n* o'n o'nel | o'neil* o'neil
+18:26 #2 o'neil | o'n* o'n o'nel | o'neil* o'neil
+45:53 #5 dvorak | dvo* dvo | dvorak* dvorak
+54:60 #6 capek | cap* cap | capek* capek
+61:67 #7 skoda | sko* sko | skoda* skoda skod skodal
+68:75 #8 stras | str* str stric | strase* stras straseu straset
+76:82 #9 oeuvr | oeuv* oeuv | oeuvre* oeuvr oeuvreu oeuvrer oeuvret
+83:95 #10 smorebrod | smo* smo | smorebrod* smorebrod
+96:103 #11 lodz | lod* lod | lodz* lodz
+
+"E\u0301te\u0301 nin\u0303o Ha\u0308user vie\u0302\u0323t soft\u00adware \u200bzero\u2060join \ufeffmark"
+8:14 #1 nino | nin* nin ninel ninag | nino* nino
+15:23 #2 haus | ha* ha hateu hation hau | hauser* haus hauser
+24:32 #3 viet | vie* vie viem vieu vier viet vies | viet* viet
+33:43 #4 softwar | sof* sof sofiqu | software* softwar softwareu softwaret
+47:58 #5 zerojoin | zer* zer zere | zerojoin* zerojoin
+62:66 #6 mark | mar* mar | mark* mark
+
+"KIZLAR k\u0131zlar \u0130ZM\u0130R I\u0307zmir \u039f\u0394\u039f\u03a3 \u03bf\u03b4\u03cc\u03c2 \u0401\u041b\u041a\u0410 \u0451\u043b\u043a\u0430 \u1c97\u1c91\u1c98\u1c9a\u1c98\u1ca1\u1c98 \u10d7\u10d1\u10d8\u10da\u10d8\u10e1\u10d8"
+0:6 #0 kizla | kiz* kiz | kizlar* kizla
+7:14 #1 kizla | kiz* kiz | kizlar* kizla
+15:22 #2 izmi | izm* izm | izmir* izmi
+23:30 #3 izmi | iz* iz | izmir* izmi
+31:39 #4 οδος | οδο* οδο | οδος* οδος
+40:48 #5 οδος | οδο* οδο | οδος* οδος
+49:57 #6 елка | елк* елк | елка* елка
+58:66 #7 елка | елк* елк | елка* елка
+67:88 #8 თბილისი | თბი* თბი | თბილისი* თბილისი
+89:110 #9 თბილისი | თბი* თბი | თბილისი* თბილისი
+
+"\uff12\uff10\uff12\uff14 \uff32\uff4f\uff4c\uff45\uff58 \uff9b\uff9a\uff6f\uff78\uff7d \u30ed\u30ec\u30c3\u30af\u30b9 \u304b\u3099\u3063\u3053\u3046 \u304c\u3063\u3053\u3046 \u8155\u6642\u8a08 \U00020bb7 \U00030ede \ud55c\uae00 \u1112\u1161\u11ab"
+0:12 #0 2024 | 202* 202 | 2024* 2024
+13:28 #1 role | rol* rol | rolex* role
+29:44 #2 ﾛﾚｯｸｽ | ﾛﾚｯ* ﾛﾚｯ | ﾛﾚｯｸｽ* ﾛﾚｯｸｽ
+45:60 #3 ロレックス | ロレッ* ロレッ | ロレックス* ロレックス
+61:67 #4 が | が* が | が* が
+67:70 #5 っ | っ* っ | っ* っ
+70:73 #6 こ | こ* こ | こ* こ
+73:76 #7 う | う* う | う* う
+77:80 #8 が | が* が | が* が
+80:83 #9 っ | っ* っ | っ* っ
+83:86 #10 こ | こ* こ | こ* こ
+86:89 #11 う | う* う | う* う
+90:93 #12 腕 | 腕* 腕 | 腕* 腕
+93:96 #13 時 | 時* 時 | 時* 時
+96:99 #14 計 | 計* 計 | 計* 計
+100:104 #15 𠮷 | 𠮷* 𠮷 | 𠮷* 𠮷
+105:109 #16 𰻞 | 𰻞* 𰻞 | 𰻞* 𰻞
+110:116 #17 한글 | 한글* 한글 | 한글* 한글
+117:126 #18 한 | 한* 한 | 한* 한
+
+"\u0661\u0662\u0663 \u06f1\u06f2\u06f3 \u0967\u0968\u0969 \u0e51\u0e52\u0e53 \u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22 \u0ea5\u0eb2\u0ea7 \u1781\u17d2\u1798\u17c2\u179a \u1019\u103c\u1014\u103a\u1019\u102c red \u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22 blue"
+0:6 #0 ١٢٣ | ١٢٣* ١٢٣ | ١٢٣* ١٢٣
+7:13 #1 ۱۲۳ | ۱۲۳* ۱۲۳ | ۱۲۳* ۱۲۳
+14:23 #2 १२३ | १२३* १२३ | १२३* १२३
+24:33 #3 ๑๒๓ | ๑๒๓* ๑๒๓ | ๑๒๓* ๑๒๓
+101:104 #4 red | red* red | red* red
+127:131 #5 blue | blu* blu blual | blue* blue blueu bluer bluet blues blu
+
+"a-b a_b a.b a:b a\u00b7b l\u00b7l t-athair d\u00f3na-me'l co-operate watch\u2011maker \u00e9.e.s e.g. U.S.A."
+2:3 #1 b | b* b | b* b
+4:7 #2 a_b | a_b* a_b | a_b* a_b
+8:11 #3 a.b | a.b* a.b | a.b* a.b
+12:15 #4 a:b | a:b* a:b | a:b* a:b
+16:20 #5 a·b | a·b* a·b | a·b* a·b
+21:25 #6 l·l | l·l* l·l | l·l* l·l
+28:34 #8 athai | ath* ath | athair* athai
+35:40 #9 dona | don* don donel | dona* dona don donation donal
+41:45 #10 me'l | me* me mement meus mere mete mese mer | me'l* me'l
+46:48 #11 co | co* co | co* co
+49:56 #12 operat | ope* ope opeu oper opet opes | operate* operat oper operatet
+57:62 #13 watch | wat* wat wateu wation | watch* watch
+65:70 #14 mak | mak* mak | maker* mak maker
+71:77 #15 e.e. | e.e* e.e e.eu e.er e.et e.es | e.e.s* e.e.
+78:81 #16 e.g | e.g* e.g | e.g* e.g
+83:88 #17 u.s.a | u.s* u.s | u.s.a* u.s.a u.s. u.s.al
+
+"\U0001f44d\U0001f3fd \U0001f469\u200d\U0001f4bb 1\ufe0f\u20e3 \u2764\ufe0f \U0001f1eb\U0001f1f7 \u2192 \u2122 \u20ac 100% C++ C# .NET \x00\u0301\u0301"
+21:28 #0 1⃣ | 1⃣* 1⃣ | 1⃣* 1⃣
+57:60 #1 100 | 100* 100 | 100* 100
+70:73 #4 net | net* net neteu nete | net* net neteu nete
+
+"\u0642\u0631\u0622\u0646 \u0642\u0631\u0627\u0653\u0646 \u05d9\u05d9\u05b4\u05d3\u05d9\u05e9 \u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd \u0643\u0650\u062a\u064e\u0627\u0628 \u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645 \u0918\u0921\u093c\u0940 \u0918\u095c\u0940"
+0:8 #0 قرآن | قرآ* قرآ | قرآن* قرآن
+9:19 #1 قرآن | قرا* قرا | قرآن* قرآن
+20:32 #2 ידיש | י* יי | ידיש* ידיש
+33:47 #3 שלום | ש* ש | שלום* שלום
+48:60 #4 كتاب | كت* كت | كتاب* كتاب
+61:78 #5 می‌خواهم | می‌* می‌ | می‌خواهم* می‌خواهم
+79:91 #6 घड़ी | घड़* घड़ | घड़ी* घड़ी
+92:101 #7 घड़ी | घड़ी* घड़ी | घड़ी* घड़ी
+
+"Les conseill\u00e8res de vente accueillent les clientes dans les boutiques de la Maison."
+4:17 #1 conseil | con* con conel | conseileres* conseil conseiler
+21:26 #3 vent | ven* ven venel | vente* vent venter ventet ventes
+27:38 #4 acueilent | ac* acc acer | acueilent* acueilent
+43:51 #6 client | cli* cli clir clisant clif cl cliv cliqu clinag clis clition clie | clientes* client
+61:70 #9 boutiqu | bou* bou boual | boutiques* boutiqu
+77:83 #12 maison | mai* mai mair maisant maif ma maiv maiqu mainag mais maition maie | maison* maison
+
+"L'horlog\u00e8re a cr\u00e9\u00e9 quelques-uns des plus beaux chronographes, jusqu'\u00e0 la fin de sa carri\u00e8re."
+0:12 #0 horlog | h* h | horlogere* horlog horloger horlogereu horlogeret
+15:21 #2 cree | cre* cre creu crer cret cres | cre* cree creu crer cret cres
+22:30 #3 quelqu | que* que queu quer quet ques | quelques* quelqu
+31:34 #4 uns | uns* uns | uns* uns
+39:43 #6 plu | plu* plu plual | plus* plu
+44:49 #7 beau | bea* bea beat beation beau | beaux* beau
+50:63 #8 chronograph | chr* chr | chronographes* chronograph
+77:80 #11 fin | fin* fin finel finag | fin* fin finel finag
+87:96 #14 carier | car* car | cariere* carier cariereu carieret
+
+"Un\u00b7e vendeur\u00b7euse passionn\u00e9.e.s, des directeurs\u00b7rices et l'h\u00f4te.sse d'accueil."
+6:19 #1 vendeu | ven* ven venel | vendeur·euse* vendeur·eu vendeu vendeur·eus vendeur·euseu vendeur·euset
+20:34 #2 pasion | pas* pas | pasione.e.s* pasione.e. pasion
+40:57 #4 direct | dir* dir | directeurs·rices* directeurs·ric direct
+61:72 #6 hote | h* h | hote.se* hote.s hote hote.seu hote.set
+73:82 #7 acueil | a* a atric ateu ation aux | acueil* acueil
+
+"\u00catre s\u00fbr, c'est m\u00fbrir sur le march\u00e9 o\u00f9 l'on ach\u00e8te 100ms ou 42mm de tissu \u00e0 3.5mm."
+0:5 #0 etre | etr* etr etric | etre* etre etreu etrer etret etres etr
+6:10 #1 sur | sur* sur | sur* sur
+18:24 #3 muri | mur* mur | murir* muri
+32:39 #6 march | mar* mar | marche* march marcheu marcher marchet
+40:43 #7 ou | ou* ou oual | ou* ou oual
+49:56 #9 achet | ach* ach | achete* achet acheter achetet
+57:62 #10 100ms | 100* 100 | 100ms* 100ms
+66:70 #12 42mm | 42m* 42m | 42m* 42mm
+74:79 #14 tisu | tis* tis tise tisant tisation | tisu* tisu tisuel
+83:88 #16 3.5mm | 3.5* 3.5 | 3.5m* 3.5mm
+
+every character below U+3000: 1678cf595a3dd91cea5f88a5a0af498b16e2cc05b51032729130b70d2d360f68

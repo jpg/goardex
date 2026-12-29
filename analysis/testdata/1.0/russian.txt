@@ -1,0 +1,147 @@
+russian 2
+
+"The Watchmaker's 3.5 mm_tool, and \u0130stanbul\u2019s \u6771\u4eac node.js 12,345.67 WW001 100mm"
+0:3 #0 the | the*  | the* 
+4:16 #1 watchmaker's | wat*  | watchmaker's* 
+17:20 #2 3.5 | 3.5*  | 3.5* 
+21:28 #3 mm_tool | mm_*  | mm_tool* 
+30:33 #4 and | and*  | and* 
+34:47 #5 istanbul's | ist*  | istanbul's* 
+48:51 #6 東 | 東*  | 東* 
+51:54 #7 京 | 京*  | 京* 
+55:62 #8 node.js | nod*  | node.js* 
+63:72 #9 12,345.67 | 12*  | 12,345.67* 
+73:78 #10 ww001 | ww0*  | ww001* 
+79:84 #11 100mm | 100*  | 100mm* 
+
+"Ref. 116610LN \"Submariner Date\" \u2014 40 mm / 300 m; www.example.com jane@example.com #tag"
+0:3 #0 ref | ref*  | ref* 
+5:13 #1 116610ln | 116*  | 116610ln* 
+15:25 #2 submariner | sub*  | submariner* 
+26:30 #3 date | dat*  | date* 
+36:38 #4 40 | 40*  | 40* 
+39:41 #5 mm | mm*  | mm* 
+44:47 #6 300 | 300*  | 300* 
+48:49 #7 m | m*  | m* 
+51:66 #8 www.example.com | www*  | www.example.com* 
+67:71 #9 jane | jan*  | jane* 
+72:83 #10 example.com | exa*  | example.com* 
+85:88 #11 tag | tag*  | tag* 
+
+"O'Neill O\u2019Neill O\u02bcNeill l'\u00e9t\u00e9 l\u2019\u00e9t\u00e9 Dvo\u0159\u00e1k \u010capek \u0160koda Stra\u00dfe \u0153uvre sm\u00f8rrebr\u00f8d \u0142\u00f3d\u017a"
+0:7 #0 o'neill | o'n*  | o'neill* 
+8:17 #1 o'neill | o'n*  | o'neill* 
+18:26 #2 o'neill | o'n*  | o'neill* 
+27:34 #3 l'ete | l'e*  | l'ete* 
+35:44 #4 l'ete | l'e*  | l'ete* 
+45:53 #5 dvorak | dvo*  | dvorak* 
+54:60 #6 capek | cap*  | capek* 
+61:67 #7 skoda | sko*  | skoda* 
+68:75 #8 strasse | str*  | strasse* 
+76:82 #9 oeuvre | oeuv*  | oeuvre* 
+83:95 #10 smorrebrod | smo*  | smorrebrod* 
+96:103 #11 lodz | lod*  | lodz* 
+
+"E\u0301te\u0301 nin\u0303o Ha\u0308user vie\u0302\u0323t soft\u00adware \u200bzero\u2060join \ufeffmark"
+0:7 #0 ete | et*  | ete* 
+8:14 #1 nino | nin*  | nino* 
+15:23 #2 hauser | ha*  | hauser* 
+24:32 #3 viet | vie*  | viet* 
+33:43 #4 software | sof*  | software* 
+47:58 #5 zerojoin | zer*  | zerojoin* 
+62:66 #6 mark | mar*  | mark* 
+
+"KIZLAR k\u0131zlar \u0130ZM\u0130R I\u0307zmir \u039f\u0394\u039f\u03a3 \u03bf\u03b4\u03cc\u03c2 \u0401\u041b\u041a\u0410 \u0451\u043b\u043a\u0430 \u1c97\u1c91\u1c98\u1c9a\u1c98\u1ca1\u1c98 \u10d7\u10d1\u10d8\u10da\u10d8\u10e1\u10d8"
+0:6 #0 kizlar | kiz*  | kizlar* 
+7:14 #1 kizlar | kiz*  | kizlar* 
+15:22 #2 izmir | izm*  | izmir* 
+23:30 #3 izmir | iz*  | izmir* 
+31:39 #4 οδος | οδο*  | οδος* 
+40:48 #5 οδος | οδο*  | οδος* 
+49:57 #6 елк | елк*  | елка* елк
+58:66 #7 елк | елк*  | елка* елк
+67:88 #8 თბილისი | თბი*  | თბილისი* 
+89:110 #9 თბილისი | თბი*  | თბილისი* 
+
+"\uff12\uff10\uff12\uff14 \uff32\uff4f\uff4c\uff45\uff58 \uff9b\uff9a\uff6f\uff78\uff7d \u30ed\u30ec\u30c3\u30af\u30b9 \u304b\u3099\u3063\u3053\u3046 \u304c\u3063\u3053\u3046 \u8155\u6642\u8a08 \U00020bb7 \U00030ede \ud55c\uae00 \u1112\u1161\u11ab"
+0:12 #0 2024 | 202*  | 2024* 
+13:28 #1 rolex | rol*  | rolex* 
+29:44 #2 ﾛﾚｯｸｽ | ﾛﾚｯ*  | ﾛﾚｯｸｽ* 
+45:60 #3 ロレックス | ロレッ*  | ロレックス* 
+61:67 #4 が | が*  | が* 
+67:70 #5 っ | っ*  | っ* 
+70:73 #6 こ | こ*  | こ* 
+73:76 #7 う | う*  | う* 
+77:80 #8 が | が*  | が* 
+80:83 #9 っ | っ*  | っ* 
+83:86 #10 こ | こ*  | こ* 
+86:89 #11 う | う*  | う* 
+90:93 #12 腕 | 腕*  | 腕* 
+93:96 #13 時 | 時*  | 時* 
+96:99 #14 計 | 計*  | 計* 
+100:104 #15 𠮷 | 𠮷*  | 𠮷* 
+105:109 #16 𰻞 | 𰻞*  | 𰻞* 
+110:116 #17 한글 | 한글*  | 한글* 
+117:126 #18 한 | 한*  | 한* 
+
+"\u0661\u0662\u0663 \u06f1\u06f2\u06f3 \u0967\u0968\u0969 \u0e51\u0e52\u0e53 \u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22 \u0ea5\u0eb2\u0ea7 \u1781\u17d2\u1798\u17c2\u179a \u1019\u103c\u1014\u103a\u1019\u102c red \u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22 blue"
+0:6 #0 ١٢٣ | ١٢٣*  | ١٢٣* 
+7:13 #1 ۱۲۳ | ۱۲۳*  | ۱۲۳* 
+14:23 #2 १२३ | १२३*  | १२३* 
+24:33 #3 ๑๒๓ | ๑๒๓*  | ๑๒๓* 
+101:104 #4 red | red*  | red* 
+127:131 #5 blue | blu*  | blue* 
+
+"a-b a_b a.b a:b a\u00b7b l\u00b7l t-athair d\u00f3na-me'l co-operate watch\u2011maker \u00e9.e.s e.g. U.S.A."
+0:1 #0 a | a*  | a* 
+2:3 #1 b | b*  | b* 
+4:7 #2 a_b | a_b*  | a_b* 
+8:11 #3 a.b | a.b*  | a.b* 
+12:15 #4 a:b | a:b*  | a:b* 
+16:20 #5 a·b | a·b*  | a·b* 
+21:25 #6 l·l | l·l*  | l·l* 
+26:27 #7 t | t*  | t* 
+28:34 #8 athair | ath*  | athair* 
+35:40 #9 dona | don*  | dona* 
+41:45 #10 me'l | me*  | me'l* 
+46:48 #11 co | co*  | co* 
+49:56 #12 operate | ope*  | operate* 
+57:62 #13 watch | wat*  | watch* 
+65:70 #14 maker | mak*  | maker* 
+71:77 #15 e.e.s | e.e*  | e.e.s* 
+78:81 #16 e.g | e.g*  | e.g* 
+83:88 #17 u.s.a | u.s*  | u.s.a* 
+
+"\U0001f44d\U0001f3fd \U0001f469\u200d\U0001f4bb 1\ufe0f\u20e3 \u2764\ufe0f \U0001f1eb\U0001f1f7 \u2192 \u2122 \u20ac 100% C++ C# .NET \x00\u0301\u0301"
+21:28 #0 1⃣ | 1⃣*  | 1⃣* 
+57:60 #1 100 | 100*  | 100* 
+62:63 #2 c | c*  | c* 
+66:67 #3 c | c*  | c* 
+70:73 #4 net | net*  | net* 
+
+"\u0642\u0631\u0622\u0646 \u0642\u0631\u0627\u0653\u0646 \u05d9\u05d9\u05b4\u05d3\u05d9\u05e9 \u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd \u0643\u0650\u062a\u064e\u0627\u0628 \u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645 \u0918\u0921\u093c\u0940 \u0918\u095c\u0940"
+0:8 #0 قرآن | قرآ*  | قرآن* 
+9:19 #1 قرآن | قرا*  | قرآن* 
+20:32 #2 יידיש | יי*  | יידיש* 
+33:47 #3 שלום | ש*  | שלום* 
+48:60 #4 كتاب | كت*  | كتاب* 
+61:78 #5 می‌خواهم | می‌*  | می‌خواهم* 
+79:91 #6 घड़ी | घड़*  | घड़ी* 
+92:101 #7 घड़ी | घड़ी*  | घड़ी* 
+
+"\u0421\u0430\u043c\u044b\u0435 \u043a\u0440\u0430\u0441\u0438\u0432\u044b\u0435 \u0447\u0430\u0441\u044b \u0438 \u043a\u043d\u0438\u0433\u0438 \u043f\u0440\u043e\u0434\u0430\u0432\u0430\u043b\u0438\u0441\u044c \u0432 \u0441\u0442\u0430\u0440\u044b\u0445 \u043c\u0430\u0433\u0430\u0437\u0438\u043d\u0430\u0445, \u0430 \u0451\u043b\u043a\u0438 \u0432 \u043f\u0430\u0440\u043a\u0435."
+0:10 #0 сам | сам*  | самые* сам самы
+11:27 #1 красив | кра*  | красивые* красив красивы
+28:36 #2 час | час* ча | часы* час
+37:39 #3 и | и*  | и* 
+40:50 #4 книг | кни*  | книги* книг
+51:73 #5 продава | про*  | продавались* продава продавалис
+74:76 #6 в | в*  | в* 
+77:89 #7 стар | ста*  | старых* стар
+90:108 #8 магазин | маг*  | магазинах* магазин
+110:112 #9 а | а*  | а* 
+113:121 #10 елк | елк*  | елки* елк
+122:124 #11 в | в*  | в* 
+125:135 #12 парк | пар*  | парке* парк
+
+every character below U+3000: 1daaf969d5c8be28d9042ae68de2e6035754a2ee0f83d5c2352132c8cb994010

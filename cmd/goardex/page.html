@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>goardex</title>
+<link rel="icon" href="data:,">
+<style>
+	:root { color-scheme: light dark; --ink: light-dark(#1c1b19, #ecebe8); --soft: light-dark(#6b6862, #a19d95);
+		--paper: light-dark(#fcfbf9, #171614); --line: light-dark(#e3e0da, #33312d); --mark: light-dark(#ffe58a, #6b5310); --on: light-dark(#f1eee8, #24221f) }
+	* { box-sizing: border-box }
+	body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif }
+	main { max-width: 44rem; margin: 0 auto; padding: 0 1rem 4rem }
+	form { position: sticky; top: 0; background: var(--paper); padding: 2rem 0 .75rem; border-bottom: 1px solid var(--line) }
+	input { width: 100%; border: 0; outline: 0; padding: 0; background: none; color: inherit; font: 500 1.75rem/1.4 system-ui, sans-serif; caret-color: light-dark(#c4840a, #f0b63c) }
+	input::placeholder { color: var(--soft); opacity: .7 }
+	input::-webkit-search-cancel-button { display: none }
+	#status { display: flex; justify-content: space-between; gap: 1rem; margin: .25rem 0 0; color: var(--soft); font-size: .875rem; font-variant-numeric: tabular-nums; min-height: 1.3rem }
+	ol { list-style: none; margin: .5rem -0.75rem 0; padding: 0 }
+	a { display: block; padding: .7rem .75rem; border-radius: .5rem; color: inherit; text-decoration: none; scroll-margin: 9rem 0 1rem }
+	a:hover, a:focus { background: var(--on); outline: 0 }
+	a:focus-visible { box-shadow: inset 0 0 0 2px light-dark(#c4840a, #f0b63c) }
+	b { display: block; font-weight: 600; overflow-wrap: anywhere }
+	small { display: block; color: var(--soft); font-size: .8125rem; overflow-wrap: anywhere }
+	span { overflow-wrap: anywhere }
+	#more { margin: .5rem 0 }
+	#facets { margin: .75rem 0 0; display: grid; gap: .35rem }
+	#facets div { display: flex; flex-wrap: wrap; gap: .35rem; align-items: baseline; border: 0 }
+	#facets i { font-style: normal; color: var(--soft); font-size: .8125rem; margin-right: .25rem; text-transform: capitalize }
+	button { font: .8125rem/1.4 system-ui, sans-serif; color: inherit; background: none; border: 1px solid var(--line); border-radius: 1rem; padding: .1rem .6rem; cursor: pointer }
+	button:hover { background: var(--on) }
+	button[aria-pressed=true] { background: var(--mark); border-color: transparent }
+	button:focus-visible { outline: 2px solid light-dark(#c4840a, #f0b63c); outline-offset: 1px }
+	mark { background: var(--mark); color: inherit; border-radius: .15rem; padding: 0 .1em; margin: 0 -.1em }
+</style>
+<main>
+	<form role="search">
+		<input id="box" type="search" aria-label="Search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+		<p id="status"><span id="count" role="status"></span><span id="time"></span></p>
+	</form>
+	<div id="facets"></div>
+	<ol id="results"></ol>
+	<button id="more" type="button" hidden>Show more</button>
+</main>
+<script>
+	const $ = id => document.getElementById(id), box = $('box'), many = n => n.toLocaleString('en');
+	const most = 30; // results at a time
+	let folder, asked = 0, answered, filters = new URLSearchParams(location.search).getAll('filter');
+
+	const pieces = list => (list ?? []).map(p => {
+		if (!p.match) return p.text;
+		const mark = document.createElement('mark');
+		mark.textContent = p.text;
+		return mark;
+	});
+
+	const row = r => {
+		const li = document.createElement('li'), a = document.createElement('a');
+		const [title, where, text] = ['b', 'small', 'span'].map(name => document.createElement(name));
+		title.append(...pieces(r.heading));
+		where.textContent = decodeURI(r.url);
+		text.append(...pieces(r.extract));
+		a.href = r.url === '/' ? '/index.html' : r.url;
+		a.append(title, where, text);
+		li.append(a);
+		return li;
+	};
+
+	// The most common values of each facet, and those that are chosen.
+	const facetRow = ([name, counts], _, all) => {
+		const div = document.createElement('div'), label = document.createElement('i');
+		label.textContent = name.replace(/^params\./, '');
+		const chosen = filters.filter(f => facetOf(f, all.map(e => e[0])) === name).map(f => f.slice(name.length + 1));
+		const common = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(e => e[0]);
+		div.append(label, ...[...new Set([...chosen, ...common])].map(value => {
+			const b = document.createElement('button'), filter = name + ':' + value;
+			b.type = 'button';
+			b.id = filter;
+			b.textContent = value + ' ' + many(counts[value] ?? 0);
+			b.setAttribute('aria-pressed', filters.includes(filter));
+			b.onclick = () => { b.focus(); filters = filters.includes(filter) ? filters.filter(f => f !== filter) : [...filters, filter]; search() };
+			return b;
+		}));
+		return div;
+	};
+
+	// The name of a facet can have a colon too.
+	const facetOf = (filter, names) => names.filter(n => filter.startsWith(n + ':')).sort((a, b) => b.length - a.length)[0] ?? filter.split(':')[0];
+
+	// The answer to a question, or a reason why there is none.
+	const ask = async question => {
+		try {
+			const answer = await fetch('/api/search?' + question), a = await answer.json();
+			return { ...a, time: answer.headers.get('Server-Timing')?.split('=')[1] };
+		} catch {
+			return { error: 'The search has stopped' };
+		}
+	};
+
+	const search = () => answered = find();
+	const find = async () => {
+		const words = box.value, me = ++asked, idle = !words.trim() && !filters.length;
+		const question = new URLSearchParams(filters.map(f => ['filter', f])), shown = new URLSearchParams(question);
+		if (words) shown.set('q', words);
+		history.replaceState(null, '', shown.size ? '?' + shown : '/');
+		if (!idle) question.set('query', words);
+		question.set('limit', idle ? 0 : most);
+		const a = await ask(question);
+		if (me !== asked) return; // someone typed on
+		if (a.error) {
+			$('results').replaceChildren();
+			$('more').hidden = true;
+			$('count').textContent = a.error;
+			$('time').textContent = '';
+			return;
+		}
+		const facets = a.facets ?? {};
+		for (const f of filters) facets[facetOf(f, Object.keys(facets))] ??= {};
+		const active = document.activeElement?.id, at = document.activeElement?.getAttribute?.('href');
+		$('facets').replaceChildren(...Object.entries(facets).sort((a, b) => a[0].localeCompare(b[0])).map(facetRow));
+		if (active) $(active)?.focus(); // the new button in the place of the old
+		$('results').replaceChildren(...a.results.map(row));
+		$('more').hidden = a.results.length >= a.total || idle;
+		$('more').onclick = async () => {
+			question.set('offset', $('results').children.length);
+			const next = await ask(question);
+			if (me !== asked) return;
+			if (next.index !== a.index) return search(); // the folder has changed
+			const rows = next.results.map(row);
+			$('results').append(...rows);
+			$('more').hidden = !rows.length || $('results').children.length >= next.total;
+			rows[0]?.firstChild.focus();
+		};
+		if (at) [...document.links].find(a => a.getAttribute('href') === at)?.focus();
+		if (idle) {
+			$('count').textContent = many(folder.pages) + (folder.pages === 1 ? ' page in ' : ' pages in ') + folder.name;
+			$('time').textContent = '“a phrase”  -without';
+			return;
+		}
+		$('count').textContent = a.total ? many(a.total) + ' found' + (a.misspelt ? ' with words like “' + a.misspelt.join(' ') + '”' : '') : 'Nothing found';
+		$('time').textContent = a.time + ' ms';
+	};
+
+	const look = async () => {
+		const before = folder;
+		try { folder = await (await fetch('/api/folder')).json() } catch { return } // it has stopped
+		if (before?.version !== folder.version) {
+			document.title = 'Search ' + folder.name;
+			await search();
+		}
+	};
+
+	box.value = new URLSearchParams(location.search).get('q') ?? '';
+	box.oninput = search;
+	document.querySelector('form').onsubmit = async e => {
+		e.preventDefault();
+		const asking = answered;
+		await asking; // or it would open a result of the search before
+		if (asking === answered) document.links[0]?.click();
+	};
+	document.onkeydown = e => {
+		const links = [...document.links], at = links.indexOf(document.activeElement);
+		if (e.key === 'ArrowDown') (links[at + 1] ?? document.activeElement).focus();
+		else if (e.key === 'ArrowUp' && at >= 0) (links[at - 1] ?? box).focus();
+		else if (e.key === 'Escape') { box.value = ''; filters = []; box.focus(); search() }
+		else if (e.key === '/' && document.activeElement !== box) box.focus();
+		else return;
+		e.preventDefault();
+	};
+	box.focus(); // Safari can leave autofocus out
+	look();
+	setInterval(() => document.hidden || look(), 1000);
+</script>

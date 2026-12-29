@@ -1,0 +1,106 @@
+# Texts for saved_test.go. Those before the first name are for every analyser, and the others
+# for one language. \u and \U stand for characters that are hard to see.
+The Watchmaker's 3.5 mm_tool, and İstanbul’s 東京 node.js 12,345.67 WW001 100mm
+Ref. 116610LN "Submariner Date" — 40 mm / 300 m; www.example.com jane@example.com #tag
+O'Neill O’Neill OʼNeill l'été l’été Dvořák Čapek Škoda Straße œuvre smørrebrød łódź
+E\u0301te\u0301 nin\u0303o Ha\u0308user vie\u0302\u0323t soft\u00adware \u200bzero\u2060join \ufeffmark
+KIZLAR kızlar İZMİR I\u0307zmir ΟΔΟΣ οδός ЁЛКА ёлка ᲗᲑᲘᲚᲘᲡᲘ თბილისი
+２０２４ Ｒｏｌｅｘ ﾛﾚｯｸｽ ロレックス か\u3099っこう がっこう 腕時計 𠮷 𰻞 한글 \u1112\u1161\u11ab
+١٢٣ ۱۲۳ १२३ ๑๒๓ ภาษาไทย ລາວ ខ្មែរ မြန်မာ red ภาษาไทย blue
+a-b a_b a.b a:b a·b l·l t-athair dóna-me'l co-operate watch‑maker é.e.s e.g. U.S.A.
+👍🏽 👩‍💻 1️⃣ ❤️ 🇫🇷 → ™ € 100% C++ C# .NET \u0000\u0301\u0301
+قرآن قرا\u0653ن ייִדיש שָׁלוֹם كِتَاب می\u200cخواهم घड़ी \u0918\u095cी
+
+# english
+The watches were running late, and two of the skies' brightest stars had been hidden by clouds.
+Generously organized universities don't usually publish their relational databases.
+He’d skied down happily while the boats’ owners were lying about the weather.
+Beyoncé's café sells crème brûlée and jalapeño poppers.
+# french
+Les conseillères de vente accueillent les clientes dans les boutiques de la Maison.
+L'horlogère a créé quelques-uns des plus beaux chronographes, jusqu'à la fin de sa carrière.
+Un·e vendeur·euse passionné.e.s, des directeurs·rices et l'hôte.sse d'accueil.
+Être sûr, c'est mûrir sur le marché où l'on achète 100ms ou 42mm de tissu à 3.5mm.
+# german
+Die schönsten Häuser für unsere Verkäuferinnen stehen in großen Straßen.
+Wir suchen einen Uhrmacher, der Bestellungen und Reparaturen mit Größe übernimmt.
+Neue Quellen, Frauen, Kinder und die Bruecke ueber den Fluss.
+# spanish
+Las mejores canciones de los niños pequeños sonaban en las luces de la ciudad.
+La vendedora ayudó a los clientes a elegir unos relojes españoles de colección.
+Veces, peces, intereses, pingüinos y corazones.
+# italian
+Le orologerie dell'azienda vendono i gioielli più belli della città.
+Il responsabile accoglie le clienti nelle boutique, perché la qualità è importante.
+All'inizio c'erano pochi negozi, poi banche e vecchi amici.
+# standard
+To be or not to be, that is the question that they've been asking.
+# arabic
+الكتاب الجديد في المكتبة الكبيرة والساعات الجميلة
+ذَهَبَ الأَوْلادُ إِلى المَدْرَسَةِ
+آمن أمن إمن مؤمن مسئول
+# armenian
+Մեր քաղաքի գրքերը և ժամացույցները գեղեցիկ են։
+# basque
+Etxearen leihoak zabalik daude, eta liburuak mahai gainean.
+# catalan
+Els llibres i les cançons de l'home són a la taula del menjador.
+Dóna-me'l, compra-les, emporta-te'n dues i vés-hi. Saint-Rémy-les-Chevreuse, a-la.
+El col·legi i la intel·ligència.
+# czech
+Nejkrásnější hodinky a knihy v našich obchodech prodávají zkušení prodavači.
+# danish
+Bøgerne og de smukke ure på væggen tilhører hendes ældre søster.
+# dutch
+De mooiste horloges en boeken werden door de verkoopsters 's avonds verkocht.
+# esperanto
+La librojn kaj la horloĝojn ni aĉetis en la malnovaj urboj.
+# estonian
+Õpetajad ja õpilased lugesid raamatuid suures koolimajas.
+# finnish
+Kirjakaupoissa myytiin vanhoja kelloja ja kauniita kirjoja lapsille.
+# greek
+Τα όμορφα ρολόγια και τα βιβλία των παιδιών βρίσκονται στο σπίτι.
+ΤΑ ΡΟΛΟΓΙΑ ΤΗΣ ΜΗΤΕΡΑΣ
+# hindi
+लड़कों की किताबें और पुरानी घड़ियाँ मेज़ पर रखी हैं।
+# hungarian
+A könyveket és az órákat a legszebb boltokban vásároltuk.
+# indonesian
+Mereka membaca buku-buku dan memperbaiki jam tangan di pertokoan.
+# irish
+Bhí an t-athair agus na mná ag léamh leabhar i dteach na n-éan.
+D'fhág sé an t-uisce ar an mbord, a h-aon, t-shirt.
+# lithuanian
+Gražiausi laikrodžiai ir knygos parduodami senuosiuose miestuose.
+# nepali
+यो घरमा छ र ती किताबहरू टेबलमा छन्।
+# norwegian
+Bøkene og de vakre klokkene på veggen tilhører hennes eldre søster.
+# persian
+کتاب‌های قدیمی و ساعت‌ها روی میز هستند و می‌خواهم آن‌ها را ببینم
+# polish
+Najpiękniejsze zegarki i książki sprzedawano w starych księgarniach.
+# portuguese
+As informações sobre os relógios mais bonitos estão nas coleções das lojas.
+Informacoes e colecoes sem acentos, e dá-me o relógio.
+# romanian
+Cele mai frumoase ceasuri și cărți au fost vândute în orașele vechi, cărţi şi ţări.
+# russian
+Самые красивые часы и книги продавались в старых магазинах, а ёлки в парке.
+# serbian
+Најлепши сатови и књиге продавани су у старим градовима, knjige i satovi.
+Наj\u0438\u0306 ћевапи đaci dj.
+# sesotho
+Batho ba bala dibuka tsa bana le ho reka diwatjhe tse ntle.
+# swedish
+Böckerna och de vackra klockorna på väggen tillhör hennes äldre syster.
+# tamil
+புத்தகங்களும் அழகான கடிகாரங்களும் மேசையில் இருந்தன.
+# turkish
+En güzel saatler ve kitaplar İstanbul'daki eski dükkânlarda satılıyordu.
+IŞIKLAR VE KİTAPLAR ANKARA’DA, MİLLÎ
+# ukrainian
+Найкрасивіші годинники та книги продавали у старих крамницях, м'ясо і їжа, йод.
+# yiddish
+די שענסטע זייגערס און ביכער זײַנען געווען אויפֿן טיש, ייִדישע קינדער.

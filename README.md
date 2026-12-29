@@ -97,32 +97,34 @@ professionals, for its search and its job alerts.
 
 ## Speed
 
-The middle one of 400 searches that Goardex was not tuned on, in milliseconds, on one core of an
-Intel Xeon 8488C, timed five days before version 1.0. Lower is better.
+The middle one of 400 searches, in milliseconds, with version 1.0 on one core of an Intel Xeon
+8488C. Lower is better.
 
 | | Goardex | Tantivy | Lucene |
 | --- | --: | --: | --: |
-| Best 10, any word | **0.61** | 0.90 | 0.68 |
-| Best 10, any word, with the total | **0.67** | 4.54 | 9.58 |
-| Best 10, every word, with the total | **0.29** | 0.39 | 0.55 |
-| With a broad filter | **1.02** | 19.4 | 33.7 |
-| With a narrow filter | **0.71** | 2.54 | 0.92 |
-| Last 90 days only | **3.48** | 13.3 | 16.4 |
-| Newer ranks higher | **1.84** | 12.8 | 47.2 |
-| Newest first | **2.15** | 11.7 | 10.0 |
-| Count matches | **0.12** | 1.58 | 0.79 |
-| List every match | **0.74** | 2.45 | 3.23 |
-| List with a filter | **0.12** | 1.66 | 0.63 |
+| Best 10, any word | **0.44** | 0.80 | 0.64 |
+| Best 10, any word, with the total | **0.49** | 4.16 | 9.06 |
+| Best 10, every word, with the total | **0.27** | 0.34 | 0.48 |
+| With a broad filter | **0.83** | 18.4 | 31.9 |
+| With a narrow filter | **0.64** | 2.45 | 0.92 |
+| Last 90 days only | **1.56** | 12.4 | 15.5 |
+| Newer ranks higher | **1.14** | 12.0 | 43.8 |
+| Newest first | **0.84** | 10.9 | 9.21 |
+| Count matches | **0.11** | 1.47 | 0.72 |
+| List every match | **0.45** | 2.34 | 3.10 |
+| List with a filter | **0.11** | 1.54 | 0.58 |
 
 It is not ahead everywhere:
 
-- **Slow searches.** Among the slowest 5%, Lucene is faster at two of the 11 tests: the best 10 for
-  any word, and a narrow filter.
-- **Size and memory.** Tantivy and Lucene make smaller files, and need less memory while they
-  search. Tantivy also opens and builds an index faster.
+- **Slow searches.** Among the slowest 5%, Goardex leads in 10 of the 11 tests, and is level with
+  Lucene in the best 10 for any word.
+- **Size and memory.** Tantivy and Lucene make smaller files, and needed less memory while they
+  searched when that was last measured. Tantivy also opens an index faster, and builds one in less
+  memory.
 
 The legacy Go library, [Bleve](https://github.com/blevesearch/bleve), was in an earlier round of the
-same tests. The typical search with Goardex is at least 6 times as fast in each of them.
+same tests, before version 1.0. The typical search with Goardex was at least 6 times as fast in each
+of them.
 
 [BENCHMARKS.md](BENCHMARKS.md) has every figure, with the versions, the machine and the rules. The
 [programs that timed them](internal/compare/race) are here too, so you can check.

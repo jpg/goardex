@@ -135,22 +135,35 @@ The exit code is 0 if all went well, 1 if something failed and 2 for wrong argum
 
 ## Performance
 
-On one core of an Apple M1 Max, with made-up people and items. Each person chooses up to three values in each of up to five fields. In the last column half of them also name a lowest salary.
+With version 1.0.0 on one core of an Apple M1 Max, on 29 December 2026, with made-up people and items. Each person chooses up to three values in each of up to five fields. With numbers, half of them also name a lowest salary. Times are the middle one of three runs.
 
-| | Without numbers | With numbers |
+| | 70,000 people | 1,000,000 people |
 | --- | --: | --: |
-| 400 items, 70,000 people | 14 ms | 30 ms |
-| 400 items, 1,000,000 people | 67 ms | 280 ms |
-| Size of the file, 70,000 people | 1.0 MB | 1.6 MB |
-| Size of the file, 1,000,000 people | 15 MB | 23 MB |
+| 400 items, without numbers | 13 ms | 62 ms |
+| 400 items, with numbers | 30 ms | 270 ms |
+| Size of the file, without numbers | 1.0 MB | 15 MB |
+| Size of the file, with numbers | 1.6 MB | 23 MB |
 
-With numbers, 70,000 wishes take 210 ms to build, 5 ms to open from a file already in memory, and 0.6 ms to make the next `Index` after one change. For 1,000,000 wishes these are 3.2 s, 110 ms and 4 ms.
+The rest is with numbers:
 
-If half of 70,000 people also want two words in a text of 200, 400 items take 44 ms. If they want the two as a phrase, it takes 62 ms.
+| | 70,000 people | 1,000,000 people |
+| --- | --: | --: |
+| Change one wish, and make the next `Index` | 0.7 ms | 6.5 ms |
+| Open the index from a file in memory | 6 ms | 125 ms |
+| Make every wish and build the index | 230 ms | 3.8 s |
 
-If half of them also want a place within 50 km, it takes 32 ms, and the file has 1.6 MB.
+For 70,000 people without numbers, where half also want one of these:
 
-`go test -run '^$' -bench . ./goarbell` repeats all of this but the last two.
+| Also wanted | 400 items | Size of the file |
+| --- | --: | --: |
+| Nothing | 13 ms | 1.0 MB |
+| A place within 50 km | 33 ms | 1.6 MB |
+| Two words in a text of 200 | 42 ms | 1.4 MB |
+| The two words as a phrase | 53 ms | 1.9 MB |
+
+Taking the words from the texts is part of the time.
+
+`go test -run '^$' -bench . -cpu 1 ./goarbell` repeats all of this.
 
 ## Testing
 

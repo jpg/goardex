@@ -12,7 +12,7 @@ JAVA = [f"{W}/tools/jdk/Contents/Home/bin/java" if sys.platform == "darwin" else
 Q = os.environ.get("SEARCHES", f"{W}/data/queries.tsv")
 ENGINES = {
     "goardex": [f"{W}/bin/goengines", "goardex", "serve", f"{W}/index/goardex", Q],
-    "legacy": [f"{W}/bin/goengines", "legacy", "serve", f"{W}/index/legacy", Q],
+    "bleve": [f"{W}/bin/goengines", "bleve", "serve", f"{W}/index/bleve", Q],
     "tantivy": [f"{W}/target/release/race", "serve", f"{W}/index/tantivy", Q],
     "lucene": JAVA + ["serve", f"{W}/index/lucene", Q],
 }
@@ -79,7 +79,7 @@ if mode == "check":
 
 result = {}
 for test in TESTS:
-    slow = {"legacy"} if test in ("matches", "decay") else set()
+    slow = {"bleve"} if test in ("matches", "decay") else set()
     taking = running
     for name, p in taking.items():
         for _ in range(20 if name == "lucene" else 0 if name in slow else 3):

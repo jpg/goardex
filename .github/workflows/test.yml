@@ -164,7 +164,7 @@ jobs:
       - run: GOARCH=s390x go vet ./... && GOARCH=386 go vet ./... && GOOS=windows go vet ./...
       - run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
 
-  # Goardex and legacy in the cases that came up when programs changed over. The timings are
+  # Goardex and Bleve in the cases that came up when programs changed over. The timings are
   # to read in the log, not a check. GitHub's disks and processors differ from run to run.
   programs:
     strategy:

@@ -16,7 +16,7 @@ import (
 	"github.com/blevesearch/bleve/v2/search/query"
 )
 
-func buildLegacy(docs, out string) {
+func buildBleve(docs, out string) {
 	m := bleve.NewIndexMapping()
 	m.ScoringModel = "bm25"
 	must(m.AddCustomAnalyzer("words", map[string]any{"type": "custom", "tokenizer": "whitespace"}))
@@ -41,18 +41,18 @@ func buildLegacy(docs, out string) {
 	must(b.Close())
 }
 
-type legacyEngine struct {
+type bleveEngine struct {
 	ix   bleve.Index
 	n    int
 	hits []hit
 }
 
-func openLegacy(path string) engine {
+func openBleve(path string) engine {
 	ix, err := bleve.Open(path)
 	must(err)
 	n, err := ix.DocCount()
 	must(err)
-	return &legacyEngine{ix: ix, n: int(n)}
+	return &bleveEngine{ix: ix, n: int(n)}
 }
 
 func term(field, value string) query.Query {
@@ -61,7 +61,7 @@ func term(field, value string) query.Query {
 	return q
 }
 
-func (e *legacyEngine) search(test string, s search) (int, []hit) {
+func (e *bleveEngine) search(test string, s search) (int, []hit) {
 	var q query.Query
 	if test == "newest" {
 		b := bleve.NewBooleanQuery()

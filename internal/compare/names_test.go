@@ -165,9 +165,9 @@ func setAll(t testing.TB, dir string, all []file, batch int) *live.Writer {
 	return w
 }
 
-// setAllLegacy gives legacy what it needs for the same answers: words between spaces, in
+// setAllBleve gives Bleve what it needs for the same answers: words between spaces, in
 // small letters, that it looks inside of.
-func setAllLegacy(t testing.TB, dir string, all []file, batch int) bleve.Index {
+func setAllBleve(t testing.TB, dir string, all []file, batch int) bleve.Index {
 	t.Helper()
 	m := bleve.NewIndexMapping()
 	if err := m.AddCustomAnalyzer("lower", map[string]any{"type": custom.Name,
@@ -192,7 +192,7 @@ func setAllLegacy(t testing.TB, dir string, all []file, batch int) bleve.Index {
 	for some := range slices.Chunk(all, batch) {
 		b := ix.NewBatch()
 		for _, f := range some {
-			if err := b.Index(f.path(), f.legacy()); err != nil {
+			if err := b.Index(f.path(), f.bleve()); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -203,11 +203,11 @@ func setAllLegacy(t testing.TB, dir string, all []file, batch int) bleve.Index {
 	return ix
 }
 
-func (f file) legacy() map[string]any {
+func (f file) bleve() map[string]any {
 	return map[string]any{"words": f.name, "name": f.name, "folder": f.folder, "size": float64(f.size)}
 }
 
-func insideLegacy(search string) query.Query {
+func insideBleve(search string) query.Query {
 	var each []query.Query
 	for w := range strings.FieldsSeq(strings.ToLower(search)) {
 		q := bleve.NewWildcardQuery("*" + w + "*")
@@ -217,8 +217,8 @@ func insideLegacy(search string) query.Query {
 	return bleve.NewConjunctionQuery(each...)
 }
 
-func shownLegacy(t testing.TB, ix bleve.Index, search string, most int) (out []file, total int) {
-	r := bleve.NewSearchRequestOptions(insideLegacy(search), most, 0, false)
+func shownBleve(t testing.TB, ix bleve.Index, search string, most int) (out []file, total int) {
+	r := bleve.NewSearchRequestOptions(insideBleve(search), most, 0, false)
 	r.Fields = []string{"folder", "name", "size"}
 	r.SortBy([]string{"name", "_id"})
 	res, err := ix.Search(r)
@@ -378,15 +378,15 @@ func TestNames(t *testing.T) {
 	check(all)
 }
 
-// Legacy finds as many, if it is set up for that.
-func TestNamesLegacy(t *testing.T) {
+// Bleve finds as many, if it is set up for that.
+func TestNamesBleve(t *testing.T) {
 	all := list()
-	ix := setAllLegacy(t, filepath.Join(t.TempDir(), "legacy"), all, 5000)
+	ix := setAllBleve(t, filepath.Join(t.TempDir(), "bleve"), all, 5000)
 	defer ix.Close()
 	for kind, searches := range typed(all) {
 		for _, s := range searches[:4] {
 			want := scan(all, s, "")
-			if got, total := shownLegacy(t, ix, s, 100); total != len(want) || !slices.Equal(got, want[:min(len(want), 100)]) {
+			if got, total := shownBleve(t, ix, s, 100); total != len(want) || !slices.Equal(got, want[:min(len(want), 100)]) {
 				t.Errorf("%s %q: %d files, want %d, or others", kind, s, total, len(want))
 			}
 		}
@@ -462,22 +462,22 @@ func TestNamesHeld(t *testing.T) {
 func BenchmarkInProgramsNames(b *testing.B) {
 	all := list()
 	dir := b.TempDir()
-	folder, folderLegacy := filepath.Join(dir, "goardex"), filepath.Join(dir, "legacy")
+	folder, folderBleve := filepath.Join(dir, "goardex"), filepath.Join(dir, "bleve")
 	w := setAll(b, folder, all, 5000)
-	ix := setAllLegacy(b, folderLegacy, all, 5000)
+	ix := setAllBleve(b, folderBleve, all, 5000)
 	defer func() {
 		if err := errors.Join(w.Close(), ix.Close()); err != nil {
 			b.Error(err)
 		}
 	}()
-	b.Logf("on disk: legacy %.1f MB, goardex %.1f MB", size(b, folderLegacy), size(b, folder))
+	b.Logf("on disk: bleve %.1f MB, goardex %.1f MB", size(b, folderBleve), size(b, folder))
 
 	kinds := typed(all)
 	for _, kind := range []string{"part", "two parts", "Chinese", "common"} {
 		searches := kinds[kind]
-		b.Run("first page of "+kind+"/legacy", func(b *testing.B) {
+		b.Run("first page of "+kind+"/bleve", func(b *testing.B) {
 			for i := 0; b.Loop(); i++ {
-				shownLegacy(b, ix, searches[i%len(searches)], limit)
+				shownBleve(b, ix, searches[i%len(searches)], limit)
 			}
 		})
 		b.Run("first page of "+kind+"/goardex", func(b *testing.B) {
@@ -488,9 +488,9 @@ func BenchmarkInProgramsNames(b *testing.B) {
 	}
 
 	// The program looks at every file that is found, a fifth of all.
-	b.Run("every file of common/legacy", func(b *testing.B) {
+	b.Run("every file of common/bleve", func(b *testing.B) {
 		for b.Loop() {
-			if got, _ := shownLegacy(b, ix, "mkv", files); len(got) < files/10 {
+			if got, _ := shownBleve(b, ix, "mkv", files); len(got) < files/10 {
 				b.Fatal(len(got))
 			}
 		}
@@ -526,19 +526,19 @@ func BenchmarkInProgramsNames(b *testing.B) {
 		}
 	}
 	set := func(f file) { must(w.Set(f.values()...)); must(w.Commit()) }
-	setLegacy := func(f file) { must(ix.Index(f.path(), f.legacy())) }
+	setBleve := func(f file) { must(ix.Index(f.path(), f.bleve())) }
 	remove := func(f file) {
 		_, err := w.Remove(f.path())
 		must(err)
 		must(w.Commit())
 	}
-	removeLegacy := func(f file) { must(ix.Delete(f.path())) }
+	removeBleve := func(f file) { must(ix.Delete(f.path())) }
 	for _, s := range []struct {
 		name        string
 		set, remove func(file)
 		search      func()
 	}{
-		{"legacy", setLegacy, removeLegacy, func() { shownLegacy(b, ix, kinds["part"][0], limit) }},
+		{"bleve", setBleve, removeBleve, func() { shownBleve(b, ix, kinds["part"][0], limit) }},
 		{"goardex", set, remove, func() { shown(b, w, kinds["part"][0], limit) }},
 	} {
 		b.Run("save one/"+s.name, func(b *testing.B) {
@@ -587,20 +587,20 @@ func BenchmarkInProgramsNamesOpen(b *testing.B) {
 	all := list()
 	search := typed(all)["part"][0]
 	dir := b.TempDir()
-	folder, folderLegacy := filepath.Join(dir, "goardex"), filepath.Join(dir, "legacy")
-	if err := errors.Join(setAll(b, folder, all, files).Close(), setAllLegacy(b, folderLegacy, all, files).Close()); err != nil {
+	folder, folderBleve := filepath.Join(dir, "goardex"), filepath.Join(dir, "bleve")
+	if err := errors.Join(setAll(b, folder, all, files).Close(), setAllBleve(b, folderBleve, all, files).Close()); err != nil {
 		b.Fatal(err)
 	}
 	for _, s := range []struct {
 		name string
 		open func() (closeIt func() error)
 	}{
-		{"legacy", func() func() error {
-			ix, err := bleve.Open(folderLegacy)
+		{"bleve", func() func() error {
+			ix, err := bleve.Open(folderBleve)
 			if err != nil {
 				b.Fatal(err)
 			}
-			shownLegacy(b, ix, search, limit)
+			shownBleve(b, ix, search, limit)
 			return ix.Close
 		}},
 		{"goardex", func() func() error {
@@ -638,7 +638,7 @@ func BenchmarkInProgramsNamesBuild(b *testing.B) {
 			name  string
 			build func(dir string) error
 		}{
-			{"legacy", func(dir string) error { return setAllLegacy(b, dir, all, batch).Close() }},
+			{"bleve", func(dir string) error { return setAllBleve(b, dir, all, batch).Close() }},
 			{"goardex", func(dir string) error { return setAll(b, dir, all, batch).Close() }},
 		} {
 			b.Run(fmt.Sprintf("%d at a time/%s", batch, s.name), func(b *testing.B) {

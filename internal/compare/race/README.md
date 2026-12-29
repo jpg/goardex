@@ -1,6 +1,6 @@
 # The race
 
-How Goardex compares with Tantivy, Lucene and the legacy Go library. [RULES.md](RULES.md) says what is compared and how, [CALLS.md](CALLS.md) what each library is asked, and [BENCHMARKS.md](../../../BENCHMARKS.md) has the results. Corrections are welcome, above all to the calls.
+How Goardex compares with Tantivy, Lucene and Bleve. [RULES.md](RULES.md) says what is compared and how, [CALLS.md](CALLS.md) what each library is asked, and [BENCHMARKS.md](../../../BENCHMARKS.md) has the results. Corrections are welcome, above all to the calls.
 
 ## Running it
 

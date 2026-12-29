@@ -34,7 +34,7 @@ the first four parts of English.
 - The searches used while tuning come from the queries of Search Benchmark, the Game, each
   with a category that 0.1% to 2% of the articles have, chosen with a fixed seed. Another 400,
   in [searches/new.tsv](searches/new.tsv), are runs of 2 to 8 words from the articles. They were
-  drawn after the code was written.
+  drawn on 23 December 2026. Goardex was made faster after that, with the gains measured on them too.
 
 Each library makes one index with one segment, holding no positions and no article text.
 
@@ -93,3 +93,5 @@ in the system's cache.
   rounds of matches did not finish in several minutes.
 - 2026-12-23: added the test filtered. No timing of it was seen before that.
 - 2026-12-24: Goardex reads its file mapped, as the others do.
+- 2026-12-29: raced again with Goardex 1.0.0, without Legacy. The new searches are no longer
+  described as drawn after the code was written, because the code has changed since.

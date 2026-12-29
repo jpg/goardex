@@ -1,7 +1,8 @@
 # Benchmarks
 
-How fast Goardex is, against what, and how it was measured. Every figure here is from
-December 2026, from builds a little before version 1.0. Searching has become faster since.
+How fast Goardex is, against what, and how it was measured. The figures against Tantivy and Lucene
+are from version 1.0, on 29 December 2026, apart from two that say otherwise. Those against the
+legacy library are from a few days before it.
 
 ## Against Tantivy and Lucene
 
@@ -11,32 +12,37 @@ and then for the one that 95% of them are no slower than. Lower is better.
 
 | | Goardex | Tantivy | Lucene | Slow: Goardex | Tantivy | Lucene |
 | --- | --: | --: | --: | --: | --: | --: |
-| Best 10, any word | **0.61** | 0.90 | 0.68 | 2.72 | 4.38 | **1.88** |
-| Best 10, any word, with the total | **0.67** | 4.54 | 9.58 | **2.88** | 8.87 | 19.7 |
-| Best 10, every word, with the total | **0.29** | 0.39 | 0.55 | **3.94** | 5.77 | 7.39 |
-| With a broad filter | **1.02** | 19.4 | 33.7 | **3.88** | 26.6 | 77.8 |
-| With a narrow filter | **0.71** | 2.54 | 0.92 | 3.53 | 6.45 | **3.25** |
-| Last 90 days only | **3.48** | 13.3 | 16.4 | **5.92** | 19.3 | 28.8 |
-| Newer ranks higher | **1.84** | 12.8 | 47.2 | **7.22** | 18.4 | 104 |
-| Newest first | **2.15** | 11.7 | 10.0 | **2.22** | 11.8 | 10.1 |
-| Count matches | **0.12** | 1.58 | 0.79 | **0.23** | 4.05 | 1.65 |
-| List every match | **0.74** | 2.45 | 3.23 | **1.00** | 5.06 | 4.48 |
-| List with a filter | **0.12** | 1.66 | 0.63 | **0.27** | 4.24 | 1.93 |
+| Best 10, any word | **0.44** | 0.80 | 0.64 | 1.68 | 4.07 | 1.73 |
+| Best 10, any word, with the total | **0.49** | 4.16 | 9.06 | **1.78** | 8.15 | 18.6 |
+| Best 10, every word, with the total | **0.27** | 0.34 | 0.48 | **3.64** | 5.41 | 6.90 |
+| With a broad filter | **0.83** | 18.4 | 31.9 | **2.31** | 25.1 | 72.3 |
+| With a narrow filter | **0.64** | 2.45 | 0.92 | **1.63** | 6.31 | 2.99 |
+| Last 90 days only | **1.56** | 12.4 | 15.5 | **2.63** | 18.0 | 26.5 |
+| Newer ranks higher | **1.14** | 12.0 | 43.8 | **3.86** | 17.2 | 96.3 |
+| Newest first | **0.84** | 10.9 | 9.21 | **0.93** | 11.0 | 9.25 |
+| Count matches | **0.11** | 1.47 | 0.72 | **0.21** | 3.81 | 1.52 |
+| List every match | **0.45** | 2.34 | 3.10 | **0.64** | 4.77 | 4.25 |
+| List with a filter | **0.11** | 1.54 | 0.58 | **0.23** | 3.94 | 1.81 |
 
-These searches are runs of 2 to 8 words from the articles, drawn after the code was written. On the
-361 searches that were used while tuning it, Tantivy leads one test, the best 10 for any word, by
-2%. Goardex leads the others.
+Among the slow searches for the best 10 with any word, Goardex and Lucene are level: 3% apart.
+
+These searches are runs of 2 to 8 words from the articles. They were drawn on 23 December, and
+Goardex has become faster since, with the gains measured on them too. So they are no longer searches
+that it has never seen. On the 361 searches that were used for tuning from the start, Goardex also
+leads every test, typical and slow.
 
 What it takes in return:
 
 | | Goardex | Tantivy | Lucene |
 | --- | --: | --: | --: |
 | Index on disk | 787 MB | 464 MB | **399 MB** |
-| The same, compressed to send | 408 MB | 347 MB | **337 MB** |
-| Most memory while searching | 515 MB | **334 MB** | 440 MB |
-| Open the index, to the first answer | 10 ms | **2 ms** | 326 ms |
-| Build the index, on one core | 71 s | **60 s** | 95 s |
-| Most memory while building | 2.9 GB | **1.4 GB** | 3.3 GB |
+| The same, compressed to send* | 408 MB | 347 MB | **337 MB** |
+| Most memory while searching* | 515 MB | **334 MB** | 440 MB |
+| Open the index, to the first answer | 9 ms | **2 ms** | 302 ms |
+| Build the index, on one core | **38 s** | 52 s | 82 s |
+| Most memory while building | 2.5 GB | **1.4 GB** | 3.2 GB |
+
+\* Measured on 24 December, before version 1.0, and not again since.
 
 ### What each test asks
 
@@ -74,15 +80,16 @@ the exact call to each library, the searches, and how to run it.
 - The programs take turns, in a new order each round. There are 3 rounds to warm up, 20 for Java,
   and then at least 10 that count. A search's time is its median over those.
 
-The machine is an AWS m7i.2xlarge with an Intel Xeon 8488C. Versions: Goardex as of 24 December
-2026, before version 1.0, Tantivy 0.27.0 and Lucene 10.6.1. Phrases and changes to an index are
-newer than the tests, so neither is compared.
+The machine is an AWS m7i.2xlarge with an Intel Xeon 8488C. Versions: Goardex 1.0.0
+with Goaring 1.0.0, Tantivy 0.27.0 and Lucene 10.6.1. Phrases and changes to an index are newer than
+the tests, so neither is compared.
 
 ## Against the legacy Go library
 
 [Bleve](https://github.com/blevesearch/bleve) 2.6.3, on the same machine, articles and tests, with
-the 361 searches that were used for tuning. The two were not timed in the same round. Median and
-slowest 5%, in milliseconds:
+the 361 searches that were used for tuning. Legacy was not in the race of 29 December, so both
+columns are older: Goardex's are from 24 December, before version 1.0, and it has become faster
+since. The two were not timed in the same round. Median and slowest 5%, in milliseconds:
 
 | | Goardex | Legacy | Slow: Goardex | Legacy |
 | --- | --: | --: | --: | --: |

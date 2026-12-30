@@ -349,23 +349,31 @@ func (s *Searcher) collect(ctx context.Context, r Request, f *found, want int) e
 			return err
 		}
 		n := c.Fill(s.docs[:])
-		docs, scores := s.docs[:n], s.scores[:n]
-		s.gather(docs)
-		if rank == nil {
-			copy(scores, s.texts[:n])
-		} else {
-			s.ranker.eval(rank, 0, docs, s.texts[:n], scores)
-		}
-		for i, d := range docs {
-			if v := scores[i]; v-v != 0 {
-				return badScore(Doc(s.scorer.ix.first+d), v)
-			}
-			s.offer(candidate{doc: d, score: scores[i], text: s.texts[i]}, want)
+		if err := s.offerBatch(rank, n, want); err != nil {
+			return err
 		}
 		if n < len(s.docs) {
 			return nil
 		}
 	}
+}
+
+// offerBatch ranks the first n documents in s.docs and keeps the best.
+func (s *Searcher) offerBatch(rank *part, n, want int) error {
+	docs, scores := s.docs[:n], s.scores[:n]
+	s.gather(docs)
+	if rank == nil {
+		copy(scores, s.texts[:n])
+	} else {
+		s.ranker.eval(rank, 0, docs, s.texts[:n], scores)
+	}
+	for i, d := range docs {
+		if v := scores[i]; v-v != 0 {
+			return badScore(Doc(s.scorer.ix.first+d), v)
+		}
+		s.offer(candidate{doc: d, score: scores[i], text: s.texts[i]}, want)
+	}
+	return nil
 }
 
 func badScore(doc Doc, v float64) error {

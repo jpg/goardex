@@ -542,6 +542,18 @@ func (f Filter) ranges() bool {
 // between finds the documents in among with a value in a range, by reading the
 // value of each.
 func (m *matcher) between(n *filterNode, among *goaring.Bitmap) (*goaring.Bitmap, error) {
+	fd, err := m.markBetween(n, among)
+	if err != nil {
+		return nil, err
+	}
+	if fd == nil {
+		return none, nil
+	}
+	return m.marked(fd), nil
+}
+
+// markBetween leaves the matches in m.bits. A nil field means the range was empty.
+func (m *matcher) markBetween(n *filterNode, among *goaring.Bitmap) (*fieldData, error) {
 	fd, err := m.ix.use(n.field.spec())
 	if err != nil {
 		return nil, err
@@ -569,7 +581,7 @@ func (m *matcher) between(n *filterNode, among *goaring.Bitmap) (*goaring.Bitmap
 			v := n.low.value.i
 			if n.low.open {
 				if v == math.MaxInt64 {
-					return none, nil
+					return nil, nil
 				}
 				v++
 			}
@@ -579,17 +591,17 @@ func (m *matcher) between(n *filterNode, among *goaring.Bitmap) (*goaring.Bitmap
 			high = n.high.value.i
 			if n.high.open {
 				if high == math.MinInt64 {
-					return none, nil
+					return nil, nil
 				}
 				high--
 			}
 		}
 		if high < low {
-			return none, nil
+			return nil, nil
 		}
 		m.markRange(c, among, uint64(low)-uint64(c.base), uint64(high)-uint64(low))
 	}
-	return m.marked(fd), nil
+	return fd, nil
 }
 
 // oneOf finds the documents in among with one of n's numbers, by reading the value of

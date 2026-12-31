@@ -290,22 +290,15 @@ func (f KeywordField) Column(ix *Index) (Column[string], error) { return stringC
 // Counts lists the field's different values, in order, with how many documents
 // have each.
 func (f KeywordField) Counts(ix *Index) ([]Count, error) {
-	if ix.segments != nil {
-		return f.joinCounts(ix)
+	var files []wordsFile
+	for _, own := range ix.parts() {
+		fd, err := own.use(f.spec())
+		if err != nil {
+			return nil, err
+		}
+		files = append(files, wordsFile{own, fd})
 	}
-	fd, err := ix.use(f.spec())
-	if err != nil {
-		return nil, err
-	}
-	counts := make([]Count, 0, fd.words.n)
-	err = fd.words.each(func(e *entry) error {
-		counts = append(counts, Count{string(e.word), int(e.df)})
-		return nil
-	})
-	if err != nil {
-		return nil, fieldError(fd, err)
-	}
-	return counts, nil
+	return countWords(files, "")
 }
 
 // Count is a value and how many documents have it.

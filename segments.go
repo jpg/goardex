@@ -97,12 +97,7 @@ func compose(files []*Index, dead []*goaring.Bitmap) (*Index, error) {
 		words, docs := uint64(0), uint64(0)
 		for _, s := range whole.segments {
 			own := s.fields[i]
-			words, docs = words+own.words.total, docs+uint64(s.living(own))
-			if s.dead != nil {
-				for d := range s.dead.All() {
-					words -= own.lengths.at(int(d))
-				}
-			}
+			words, docs = words+s.livingWords(own), docs+uint64(s.living(own))
 		}
 		for _, s := range whole.segments {
 			s.fields[i].average = float64(words) / float64(docs)
@@ -120,6 +115,17 @@ func (ix *Index) living(fd *fieldData) uint32 {
 		return uint32(ix.live.Count())
 	}
 	return uint32(goaring.AndCount(fd.present, ix.live))
+}
+
+// livingWords is how many words the texts of those documents have.
+func (ix *Index) livingWords(fd *fieldData) uint64 {
+	words := fd.words.total
+	if ix.dead != nil {
+		for d := range ix.dead.All() {
+			words -= fd.lengths.at(int(d))
+		}
+	}
+	return words
 }
 
 func (ix *Index) joinFields() []FieldInfo {
@@ -165,43 +171,6 @@ func (c Column[T]) part(doc Doc) (Column[T], Doc) {
 	}
 	at := slices.IndexFunc(c.parts, func(p columnPart[T]) bool { return p.ix == own })
 	return c.parts[at].Column, Doc(d)
-}
-
-func (f KeywordField) joinCounts(ix *Index) ([]Count, error) {
-	docs := map[string]int{}
-	var set goaring.Bitmap
-	for _, s := range ix.segments {
-		fd, err := s.use(f.spec())
-		if err != nil {
-			return nil, err
-		}
-		err = fd.words.each(func(e *entry) error {
-			n := int(e.df)
-			if e.df == 1 {
-				if s.deleted(e.doc) {
-					n = 0
-				}
-			} else if s.dead != nil {
-				if _, err := fd.words.open(e, &set); err != nil {
-					return err
-				}
-				n = int(goaring.AndCount(&set, s.live))
-			}
-			if n > 0 {
-				docs[string(e.word)] += n
-			}
-			return nil
-		})
-		if err != nil {
-			return nil, fieldError(fd, err)
-		}
-	}
-	out := make([]Count, 0, len(docs))
-	for v, n := range docs {
-		out = append(out, Count{v, n})
-	}
-	slices.SortFunc(out, func(a, b Count) int { return cmp.Compare(a.Value, b.Value) })
-	return out, nil
 }
 
 // number returns the number that a word of another file has in this one, if it is here.

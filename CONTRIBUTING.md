@@ -26,7 +26,7 @@ Run `gofmt`, `go vet ./...` and `go test ./...` before you send it.
 
 | Files | What they hold |
 | --- | --- |
-| `field.go`, `point.go`, `query.go`, `index.go`, `column.go`, `tally.go`, `explain.go`, `signal.go` | The public API |
+| `field.go`, `point.go`, `query.go`, `postings.go`, `index.go`, `column.go`, `tally.go`, `explain.go`, `signal.go` | The public API |
 | `builder.go`, `lists.go`, `write.go`, `merge.go` | Making a file |
 | `format.go`, `number.go`, `segments.go`, `verify.go` | Reading and checking one, or several as one |
 | `search.go`, `match.go`, `score.go`, `skip.go`, `peaks.go` | Searching: what matches, what it scores and what can be passed over |

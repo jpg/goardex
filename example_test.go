@@ -420,6 +420,39 @@ func ExampleTextField_Phrase() {
 	// 3 found, first 1
 }
 
+// Score documents in a way of your own: here, a word counts for more near the beginning.
+func ExampleTextField_Words() {
+	title := goardex.Text("title", english.Analyzer).WithPositions()
+	ix := titles(title, "Watch for diving", "A diver's watch", "Strap for a diving watch, or for any watch")
+	words, err := title.Words(ix) // once, after opening
+	if err != nil {
+		log.Fatal(err)
+	}
+	found, err := words.Find("watch")
+	if err != nil {
+		log.Fatal(err)
+	}
+	for found.Next() {
+		places, err := found.Positions()
+		if err != nil {
+			log.Fatal(err)
+		}
+		score := 0.0
+		for _, at := range places {
+			score += 1 / float64(1+at)
+		}
+		fmt.Printf("%d has it %d times in %d words, at %v: %.2f\n",
+			found.Doc(), found.Count(), words.Length(found.Doc()), places, score)
+	}
+	fmt.Printf("%d documents of %d, with %.1f words on average\n",
+		found.Docs(), words.Docs(), float64(words.Total())/float64(words.Docs()))
+	// Output:
+	// 0 has it 1 times in 2 words, at [0]: 1.00
+	// 1 has it 1 times in 2 words, at [2]: 0.33
+	// 2 has it 2 times in 4 words, at [4 8]: 0.31
+	// 3 documents of 3, with 2.7 words on average
+}
+
 // Find what is near a place, the nearest first.
 func ExamplePointField() {
 	name, at := goardex.Stored("name"), goardex.Point("at")

@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- `TextField.Words` reads what the index knows of a field's words: which documents have a word, how
+  often and where, and how long each text is. It is for programs that score documents themselves.
+  Indexes made with 1.0.0 work as they are.
+
 ## 1.0.0 (2026-12-29)
 
 The first release.

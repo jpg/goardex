@@ -840,3 +840,76 @@ func TestDamagedPositions(t *testing.T) {
 		}
 	}
 }
+
+func TestDamagedWords(t *testing.T) {
+	text := Text("text", whitespace.Analyzer).WithPositions()
+	b, err := NewBuilder(text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, value := range []string{"a b a", "a b", "c"} {
+		if err := b.Add(text.Value(value)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var out bytes.Buffer
+	if _, err := b.WriteTo(&out); err != nil {
+		t.Fatal(err)
+	}
+	good := opened(t, out.Bytes())
+	read := func(w *Words) error {
+		p, err := w.Find("a")
+		for err == nil && p.Next() {
+			_, err = p.Positions()
+		}
+		return err
+	}
+	for name, test := range map[string]struct {
+		change func(p *parts)
+		use    func(w *Words) error
+		want   string
+	}{
+		"a word": {
+			func(p *parts) { p.put(wordsSection, 0, wordsHeader+2*wordsRow, 1, 1) },
+			read, "word 0",
+		},
+		"its documents": {
+			func(p *parts) { p.put(matchesSection, 0, 0, 3, 1) },
+			read, "counts of word 0",
+		},
+		"its positions": {
+			func(p *parts) { p.put(positionsSection, 0, 1, 0, 1) },
+			read, "positions of word 0",
+		},
+		"positions that are passed over": {
+			func(p *parts) { p.put(positionsSection, 0, 1, 0x8080, 2) },
+			func(w *Words) error {
+				p, err := w.Find("a")
+				if err != nil || !p.Next() || !p.Next() || !p.Next() || !p.Next() {
+					t.Fatal("two documents of each file have it", err)
+				}
+				_, err = p.Positions()
+				return err
+			},
+			"positions of word 0 are cut short",
+		},
+		"documents to count": {
+			func(p *parts) { p.put(matchesSection, 0, 0, 3, 1) },
+			func(w *Words) error {
+				_, err := w.Counts("a")
+				return err
+			},
+			"counts of word 0",
+		},
+	} {
+		// The deleted document makes Counts look at each word's documents.
+		ix := composed(t, []*goaring.Bitmap{nil, goaring.Of(2)}, good, opened(t, rewrite(t, out.Bytes(), test.change)))
+		w, err := text.Words(ix)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := test.use(w); !errors.Is(err, ErrDamaged) || !strings.HasSuffix(err.Error(), test.want) {
+			t.Errorf("%s: %v, want %q", name, err, test.want)
+		}
+	}
+}

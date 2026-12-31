@@ -529,10 +529,11 @@ What each adds:
 | --- | --- | --- | --- |
 | Counts | Nothing | Nothing | Seven lists of filters beside the results usually add 0.03 ms. One list usually adds 0.004 ms. |
 | Phrases | 1.7 bytes for each word of the fields that ask for it. For every text of the test documents, 12.7 MB on 69.6 MB, or 9.0 MB on 32.0 MB with zstd. For titles alone, 0.1 MB. | 0.2 s on 1.8 s to keep them, and 14 MB of memory, for every text. For titles alone, too little to measure. | Usually 0.01 to 0.03 ms more than finding all the words, and 0.35 ms at worst |
+| Words | Nothing | Nothing | 13 ns for each document that has the word, or 36 ns with its positions, on one core of a cloud server |
 | Points | 8 bytes for each document | 0.16 s for 1,000,000 | 2.3 ms to look for places within 50 km among 1,000,000 documents, and 0.1 ms if another filter leaves 10,000 of them. 65 ns for each result that is put in order of distance, or ranked by it. |
 | Extracts | Nothing | Nothing | For a text of 1,400 bytes 0.014 ms, or 0.095 ms with an analyser that takes off endings. Only for the results that are shown. |
 
-All are on an M1 Max with one core, on about 22,000 real documents with 7.6 million words, or on made-up points. The searches are a few dozen real ones of several words.
+The others are on an M1 Max with one core, on about 22,000 real documents with 7.6 million words, or on made-up points. The searches are a few dozen real ones of several words.
 
 **Who does not use a feature does not pay for it.** Without positions, a text field has none in the file, and a builder does one comparison more for each word. A search without counts skips them with one comparison. An index in one file is searched as one part.
 
@@ -603,6 +604,34 @@ title.Phrase("chef de produit", inFrench, inEnglish)
 It finds the documents with every word first, as `MatchAll` does, and then reads the positions of those. It reads each word's record in order, and jumps over at least 128 documents at a time.
 
 The times in the table are for 23 real searches of two words or more, in fields of the same 22,376 documents. In titles a phrase usually takes 0.02 ms, and in descriptions 0.04 ms. `Near` makes no difference. `Match` with an optional phrase usually takes 0.11 ms in descriptions, and 0.37 ms at worst.
+
+### Words
+
+```go
+words, err := body.Words(ix) // once, after opening
+// handle err
+average := float64(words.Total()) / float64(words.Docs())
+
+found, err := words.Find("watch")
+// handle err
+for found.Next() {
+    doc, count := found.Doc(), found.Count()
+    length := words.Length(doc)
+    places, err := found.Positions() // 0 is the first word of the text
+    // ...
+}
+
+list, err := words.Counts("wat") // the words that begin with it, and how many documents have each
+```
+
+- It is for a program that scores documents in a way of its own, or checks something that no query here asks. Without it, such a program has to keep every document's words a second time in a `Stored` field. `Search` does not need it, and passes over documents that this reads.
+- `Find` takes a word as the analyser gives it. It does not analyse it.
+- Documents come in the order of their numbers. Deleted ones are left out of everything, so `Docs`, `Total` and `Counts` are exact in an index of several segments too. So are the scores of a program that uses them for BM25.
+- `Positions` gives `ErrNoPositions` if the file does not have them. They are not read, or checked, for a document unless it is called.
+- A `Words` is safe to share between goroutines. What `Find` returns is for one at a time.
+- `Next` goes to the next document and cannot jump ahead. That can be added.
+
+The times are for eight searches of one or two words among 20,869 files, in four indexes. They are for 280 to 3,400 documents each, and leave out nothing: opening the field, finding the word, and reading counts, lengths and positions.
 
 ### Points
 

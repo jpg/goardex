@@ -49,7 +49,11 @@ func (r *placeReader) find(doc uint32) error {
 		return nil
 	}
 	r.cursor.Seek(doc)
-	to := r.cursor.Pos()
+	return r.move(r.cursor.Pos())
+}
+
+// move is find for the word's document with a number, counting from 0.
+func (r *placeReader) move(to uint64) error {
 	if jump := to / placesEach; jump > r.doc/placesEach && len(r.rest()) > 0 {
 		r.doc, r.at = jump*placesEach, le.Uint64(r.list.places[8*(jump-1):])
 	}
